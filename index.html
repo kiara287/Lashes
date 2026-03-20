@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de Pestañas</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rosa-claro: #ffe4ec;
+  --rosa-medio: #ffb6c1;
+  --rosa-fuerte: #ff69b4;
+  --blanco: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--rosa-claro);
+  color: #444;
+}
+
+header {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  padding: 5px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(255,105,180,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  font-family: 'Dancing Script', cursive;
+  color: var(--rosa-fuerte);
+}
+
+nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--rosa-fuerte);
+}
+
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rosa-fuerte);
+  border-radius: 10px;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--rosa-medio), var(--rosa-claro));
+  color: white; 
+  
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  animation: fadeIn 1s ease-in;
+}
+
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+@media (max-width: 900px) {
+  .catalogo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .catalogo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 182, 193, 0.3);
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+
+.card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: aparecer 0.10s forwards;
+}
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.img-placeholder {
+  height: 150px;
+  background: var(--rosa-claro);
+  border-radius: 15px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rosa-fuerte);
+  font-size: 0.9rem;
+}
+
+.btn {
+  background: var(--rosa-medio);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 5px;
+  transition: 0.3s;
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.hero .btn {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+}
+
+
+.btn:hover {
+  background: #ff4fa3;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade {
+  animation: fadeIn 1s ease forwards;
+}
+
+footer {
+  background: var(--blanco);
+  padding: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.catalogo {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+
+@media (max-width: 900px) {
+  .catalogo {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .catalogo {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.0) !important;
+  box-shadow: 0 20px 30px rgba(255,105,180,0.35) !important;
+}
+
+.catalogo {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.catalogo:hover .card {
+  opacity: 0.6;
+}
+
+.catalogo .card:hover {
+  opacity: 1;
+}
+
+.card {
+  padding: 8px !important;
+}
+
+.img-placeholder {
+  height: 130px !important;
+}
+
+.card h3 {
+  color: var(--rosa-medio);
+  text-shadow: 0 0 8px rgba(255, 182, 193, 0.6);
+  margin: 10px 0 5px;
+}
+
+.card p {
+  color: #666;
+  margin: 5px 0;
+}
+
+
+.img-real {
+  width: 100%;
+  aspect-ratio: 7 / 8;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+.card:hover .btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .btn {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero .btn,
+#turnos .btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Beauty Lashes</h1>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#galeria">Galería</a>
+    <a href="#turnos">Turnos</a>
+  </nav>
+</header>
+
+<section id="inicio" class="hero">
+  <h2>Realzá tu mirada ✨</h2>
+  <p>Extensiones de pestañas con estilo delicado y elegante</p>
+
+  <p>Turnos disponibles esta semana 💖</p>
+  <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20💕" class="btn">Reservar ahora</a>
+</section>
+
+<section id="catalogo">
+  <h2>Catálogo</h2>
+  <div class="catalogo">
+
+    <div class="card fade">
+      <img src="img/lifting.jpeg" class="img-real">
+      <h3>Lifting</h3>
+      <p>Arqueado natural de pestañas</p>
+      <p>$ 12.000</p>
+
+      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Lifting%20💕" class="btn">Reservar</a>
+    </div>
+
+    <div class="card fade">
+      <img src="img/clasicas.jpeg" class="img-real">
+      <h3>Clásicas</h3>
+      <p>Efecto natural y delicado</p>
+      <p>$ 14.000</p>
+
+      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Clasicas%20💕" class="btn">Reservar</a>
+    </div>
+
+    <div class="card fade">
+      <div class="img-placeholder">Imagen aquí</div>
+      <h3>Efecto Rímel</h3>
+      <p>.</p>
+      <p>$ 15.000</p>
+
+      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Efecto%20Riemel%20💕" class="btn">Reservar</a>
+    </div>
+
+    <div class="card fade">
+      <div class="img-placeholder">Imagen aquí</div>
+      <h3>Volumen Tecnológico 2D</h3>
+      <p>Volumen sutil y delicado</p>
+      <p>$ 15.000</p>
+
+      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%202D%20💕" class="btn">Reservar</a>
+    </div>
+
+    <div class="card fade">
+      <img src="img/tecno 3d.jpeg" class="img-real">
+      <h3>Volumen Tecnológico 3D</h3>
+      <p>Acabado mas oscuro con volumen</p>
+      <p>$ 17.000</p>
+
+      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%203D%20💕" class="btn">Reservar</a>
+    </div>
+
+    <div class="card fade">
+      <img src="img/tecno 4d yy.jpeg" class="img-real">
+      <h3>Volumen Tecnológico 4D (YY) </h3>
+      <p>Brasileras</p>
+      <p>$ Precio</p>
+
+      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%204D%20(YY)s%20💕" class="btn">Reservar</a>
+    </div>
+
+    <div class="card fade">
+      <img src="img/tecno 4d.jpeg" class="img-real">
+      <h3>Volumen Tecnológico 4D</h3>
+      <p>.</p>
+      <p>$ 20.000</p>
+
+      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%204D%20💕" class="btn">Reservar</a>
+    </div>
+
+    <div class="card fade">
+      <img src="img/tecno 5d.jpeg" class="img-real">
+      <h3>Volumen Tecnológico 5D</h3>
+      <p>.</p>
+      <p>$ 24.000</p>
+
+      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%205D%20💕" class="btn">Reservar</a>
+    </div>
+
+    <div class="card fade">
+      <h3>Retiro</h3>
+      <p>Retiro de extensiones</p>
+      <p>$ 3.000</p>
+      <h3>Service</h3>
+      <p>Mantenimiento de extensiones (15/20 dias)</p>
+      <p>-$ 2.000 del set original</p>
+    </div>
+    
+  </div>
+</section>
+
+<section id="galeria">
+  <h2>Galería</h2>
+  <div class="catalogo">
+    <div class="img-placeholder">Foto</div>
+    <div class="img-placeholder">Foto</div>
+    <div class="img-placeholder">Foto</div>
+  </div>
+</section>
+
+<section id="turnos">
+  <h2>Reservá tu turno</h2>
+  <p>Hacé click abajo para agendar</p>
+  <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20💕" class="btn">WhatsApp</a>
+</section>
+
+<footer>
+  <p>© 2026 Beauty Lashes</p>
+</footer>
+
+</body>
+</html>
