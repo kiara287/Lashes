@@ -272,16 +272,226 @@ footer {
   box-shadow: 0 10px 25px rgba(255,105,180,0.35);
 }
 
+
+
+#faq {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 20px;
+  text-align: left;
+}
+
+.faq-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  color: var(--rosa-fuerte);
+  cursor: pointer;
+  display: flex;
+  justify-content: center; /* centra texto y flecha */
+  align-items: center;
+  gap: 10px; /* separación entre texto y flecha */
+  user-select: none;
+}
+
+.faq-container {
+  margin-top: 20px;
+}
+
+.faq-item {
+  background: rgba(255,182,193,0.15);
+  margin-bottom: 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(255,105,180,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.faq-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(255,105,180,0.35);
+}
+
+.faq-question {
+  padding: 15px 20px;
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  font-size: 0.95rem;
+  color: #444;
+  transition: all 0.4s ease;
+  line-height: 1.5;
+}
+
+/* Flechitas */
+.arrow, .main-arrow {
+  transition: transform 0.3s ease;
+  font-weight: bold;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px; /* ajusta según contenido */
+  padding: 15px 20px;
+}
+
+.faq-item.active .arrow {
+  transform: rotate(90deg);
+}
+
+.faq-container.show + .main-arrow {
+  transform: rotate(180deg);
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: 60px;
+  padding: 30px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--rosa-claro), #fff);
+  border-top: 1px solid rgba(255,182,193,0.3);
+}
+
+.footer h2 {
+  font-family: 'Dancing Script', cursive;
+  color: var(--rosa-fuerte);
+  margin-bottom: 5px;
+}
+
+.footer .frase {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.link-mama {
+  font-size: 0.9rem;
+  color: var(--rosa-fuerte);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.link-mama:hover {
+  text-decoration: underline;
+}
+
+.copy {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: #999;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.direccion {
+  font-size: 0.95rem;
+  color: #555;
+  margin: 10px 0;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ff69b4; /* rosa */
+  color: white;
+  font-size: 1.5rem;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(255,105,180,0.4);
+  z-index: 999;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  background: #ff4fa3;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--rosa-fuerte);
+}
+
+/* modo celular */
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: 0.3s;
+  }
+
+  .nav.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+
+  .nav a {
+    margin: 0;
+  }
+}
+
 </style>
 </head>
 <body>
 
 <header>
   <h1>Kiara Lashes</h1>
-  <nav>
+
+  <div class="menu-toggle">☰</div>
+
+  <nav class="nav">
     <a href="#inicio">Inicio</a>
     <a href="#catalogo">Catálogo</a>
     <a href="#galeria">Galería</a>
+    <a href="#faq">Dudas</a>
     <a href="#turnos">Turnos</a>
   </nav>
 </header>
@@ -355,7 +565,7 @@ footer {
     <div class="card fade">
       <img src="img/tecno 4d.jpeg" class="img-real">
       <h3>Volumen Tecnológico 4D</h3>
-      <p>“Acabado con mayor densidad y profundidad</p>
+      <p>Acabado con mayor densidad y profundidad</p>
       <p>$ 20.000</p>
 
       <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%204D%20💕" class="btn">Reservar</a>
@@ -452,14 +662,89 @@ footer {
 </div>
 </section>
 
+<section id="faq">
+  <h2 class="faq-title">Preguntas Frecuentes <span class="main-arrow">▼</span></h2>
+  <div class="faq-container hidden">
+
+    <div class="faq-item">
+      <div class="faq-question">¿Las extensiones dañan la pestaña natural? <span class="arrow">▶</span></div>
+      <div class="faq-answer">
+        No, siempre que se realicen correctamente y con productos de calidad.
+        Las extensiones se colocan sobre tu pestaña natural sin dañarla, respetando su crecimiento.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Como elegir el servicio para mi? <span class="arrow">▶</span></div>
+      <div class="faq-answer">
+        Depende del efecto que busques ✨
+        Si querés algo súper natural, las clásicas son ideales.
+        Si preferís más volumen o intensidad, podés optar por efecto rímel o volumen tecnológico.
+        Si no estás segura, no te preocupes: el servicio es personalizado y te ayudare a buscar el efecto para vos 💖
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Cuanto tiempo tarda el servicio? <span class="arrow">▶</span></div>
+      <div class="faq-answer">
+        El tiempo puede variar segun el efecto y la cantidad de pestañas de la clienta, puede durar de 3:00 a 3:30 hs.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Cuanto tiempo duran las extensiones y el lifting? <span class="arrow">▶</span></div>
+      <div class="faq-answer">
+        Las extensiones suelen durar entre 3 y 5 semanas, dependiendo del cuidado y del ciclo natural de tus pestañas.
+        El lifting puede durar entre 4 y 6 semanas.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Cada cuanto se recomienda el mantenimiento? <span class="arrow">▶</span></div>
+      <div class="faq-answer">
+        Lo ideal es cada 15 a 20 días.
+        Esto permite mantener el volumen y la forma, rellenando las pestañas que se van cayendo naturalmente ✨
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Como cuidar las extensiones? <span class="arrow">▶</span></div>
+      <div class="faq-answer">
+        Evitar productos a base de aceite, no frotar los ojos y cepillarlas suavemente a diario.
+        También es importante no mojarlas durante las primeras 24 hs.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">¿Como me preparo antes del turno? <span class="arrow">▶</span></div>
+      <div class="faq-answer">
+        Asistir al turno sin maquillaje o lentes de contacto.
+        También se recomienda evitar consumir cafeína o alcohol horas antes del turno.
+      </div>
+    </div>
+
+  </div>
+
+
+
 <section id="turnos">
   <h2>Reservá tu turno</h2>
   <p>Hacé click abajo para agendar</p>
   <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20💕" class="btn">WhatsApp</a>
 </section>
 
-<footer>
-  <p>© 2026 Kiara Lashes</p>
+<footer class="footer">
+  <h2>Kiara Lashes ✨</h2>
+
+  <div class="footer-links">
+    <p class="direccion">📍 José C. Paz, Buenos Aires</p>
+    
+    <a href="https://kiara287.github.io/Nails/" class="link-mama">
+      💅 Ver servicios de uñas y tratamientos capilares
+    </a>
+  </div>
+
+  <p class="copy">© 2026 Kiara Lashes</p>
 </footer>
 
 <script>
@@ -495,7 +780,92 @@ function toggleGaleria() {
     btn.textContent = "Ver más";
   }
 }
+
+const faqTitle = document.querySelector(".faq-title");
+const faqContainer = document.querySelector(".faq-container");
+const faqItems = document.querySelectorAll(".faq-item");
+
+// Toggle bloque completo FAQ con efecto cascada
+faqTitle.addEventListener("click", () => {
+  const isOpen = faqContainer.style.display === "block";
+
+  if (isOpen) {
+    // cerrar todas las preguntas suavemente
+    faqItems.forEach((item, index) => {
+      setTimeout(() => {
+        item.style.opacity = 0;
+        item.style.transform = "translateY(-20px)";
+      }, index * 100);
+    });
+    setTimeout(() => {
+      faqContainer.style.display = "none";
+    }, faqItems.length * 100);
+  } else {
+    faqContainer.style.display = "block";
+    faqItems.forEach((item, index) => {
+      item.style.opacity = 0;
+      item.style.transform = "translateY(-20px)";
+      setTimeout(() => {
+        item.style.opacity = 1;
+        item.style.transform = "translateY(0)";
+        item.style.transition = "all 0.4s ease";
+      }, index * 150); // cascada de preguntas
+    });
+  }
+});
+
+// Toggle cada pregunta individual con acordeón suave
+faqItems.forEach(item => {
+  const btn = item.querySelector(".faq-question");
+  const answer = item.querySelector(".faq-answer");
+  const arrow = item.querySelector(".arrow");
+
+  btn.addEventListener("click", () => {
+    // cerrar cualquier otra respuesta abierta
+    faqItems.forEach(otherItem => {
+      if(otherItem !== item){
+        const otherAnswer = otherItem.querySelector(".faq-answer");
+        const otherArrow = otherItem.querySelector(".arrow");
+        otherAnswer.style.maxHeight = null;
+        otherAnswer.style.paddingTop = null;
+        otherAnswer.style.paddingBottom = null;
+        otherArrow.style.transform = "rotate(0deg)";
+      }
+    });
+
+    // abrir/cerrar la respuesta clickeada
+    if(answer.style.maxHeight){
+      answer.style.maxHeight = null;
+      answer.style.paddingTop = null;
+      answer.style.paddingBottom = null;
+      arrow.style.transform = "rotate(0deg)";
+    } else {
+      answer.style.maxHeight = answer.scrollHeight + "px";
+      answer.style.paddingTop = "10px";
+      answer.style.paddingBottom = "10px";
+      arrow.style.transform = "rotate(90deg)";
+    }
+  });
+});
+
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+
+toggle.addEventListener("click", () => {
+  nav.classList.toggle("active");
+});
+
 </script>
+
+<a href="https://wa.me/5491125803082?text=Hola%20quiero%20consultar%20💕" 
+   class="whatsapp-float" 
+   target="_blank">
+
+<svg viewBox="0 0 32 32" width="26" height="26" fill="white">
+  <path d="M16 .6C7.6.6.8 7.3.8 15.6c0 2.7.7 5.2 2 7.4L.6 31.4l8.6-2.2c2.1 1.1 4.5 1.7 6.8 1.7 8.4 0 15.2-6.7 15.2-15S24.4.6 16 .6zm0 27.6c-2.2 0-4.3-.6-6.2-1.6l-.4-.2-5.1 1.3 1.4-5-.3-.4c-1.2-1.9-1.8-4-1.8-6.2C3.6 8.9 9.1 3.4 16 3.4S28.4 8.9 28.4 15.8 22.9 28.2 16 28.2zm6.8-9.4c-.4-.2-2.4-1.2-2.8-1.3-.4-.2-.6-.2-.9.2s-1 1.3-1.2 1.6c-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6.2-.2.2-.4.3-.6.1-.2 0-.5-.1-.7s-.9-2.3-1.2-3.1c-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5s-1.4 1.4-1.4 3.4 1.4 3.9 1.6 4.2c.2.3 2.7 4.2 6.6 5.9.9.4 1.6.6 2.2.8.9.3 1.7.3 2.4.2.7-.1 2.4-1 2.7-2 .3-1 .3-1.8.2-2-.1-.2-.3-.3-.7-.5z"/>
+</svg>
+
+</a>
 
 </body>
 </html>
