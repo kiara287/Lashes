@@ -21,13 +21,13 @@ body {
 }
 
 header {
-  background: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.85);
   backdrop-filter: blur(10px);
-  padding: 10px 30px;
+  padding: 10px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 6px 20px rgba(255,105,180,0.2);
+  box-shadow: 0 6px 20px rgba(255,105,180,0.15);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -36,10 +36,11 @@ header {
 header h1 {
   font-family: 'Dancing Script', cursive;
   color: var(--rosa-fuerte);
+  font-size: 2rem;
 }
 
 nav a {
-  margin: 0 10px;
+  margin: 0 8px;
   text-decoration: none;
   color: #555;
   font-weight: 500;
@@ -51,7 +52,7 @@ nav a:hover {
 }
 
 section {
-  padding: 60px 20px;
+  padding: 60px 15px;
   text-align: center;
 }
 
@@ -60,7 +61,7 @@ html {
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -71,93 +72,72 @@ html {
 .hero {
   background: linear-gradient(135deg, var(--rosa-medio), var(--rosa-claro));
   color: white; 
-  padding: 80px 20px;
-  
+  padding: 80px 15px;
 }
 
 .hero h2 {
-  font-size: 2.5rem;
+  font-size: 2.3rem;
   margin-bottom: 10px;
-  animation: fadeIn 1s ease-in;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
 }
 
 .catalogo {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
   max-width: 1000px;
   margin: 0 auto;
   padding: 0 10px;
 }
 
-@media (max-width: 900px) {
-  .catalogo {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 500px) {
-  .catalogo {
-    grid-template-columns: 1fr;
-  }
-}
-
 .card {
-  background: rgba(255,255,255,0.8);
-  backdrop-filter: blur(5px);
-  border: 1px solid rgba(255, 182, 193, 0.3);
-  border-radius: 20px;
-  padding: 8px;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: rgba(255,255,255,0.9);
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
   position: relative;
   overflow: hidden;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: aparecer 0.10s forwards;
 }
 
 .card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 30px rgba(255,105,180,0.35);
+  transform: translateY(-5px);
+  box-shadow: 0 18px 30px rgba(255,105,180,0.25);
+  filter: brightness(1.05);
 }
 
 .card h3 {
   color: var(--rosa-medio);
-  text-shadow: 0 0 8px rgba(255, 182, 193, 0.6);
+  text-shadow: 0 0 6px rgba(255, 182, 193, 0.5);
   margin: 10px 0 5px;
+  font-size: 1.2rem;
 }
 
 .card p {
   color: #666;
   margin: 5px 0;
+  font-size: 0.95rem;
 }
 
-
-
-.img-real, .img-base, .img-top {
+.img-real, .img-placeholder {
   width: 100%;
   height: auto;
-  border-radius: 15px;
-}
-
-.before-after {
-  width: 100%;
-  height: auto;
-  position: relative;
-  margin-bottom: 20px;
+  border-radius: 12px;
+  margin-bottom: 10px;
 }
 
 .img-placeholder {
-  height: 150px;
   background: var(--rosa-claro);
-  border-radius: 15px;
-  margin-bottom: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--rosa-fuerte);
   font-size: 0.9rem;
+  height: 160px;
 }
 
 .btn {
@@ -167,124 +147,67 @@ html {
   border-radius: 20px;
   text-decoration: none;
   display: inline-block;
-  margin-top: 5px;
+  margin-top: 8px;
   transition: 0.3s;
-  opacity: 0;
-  transform: translateY(5px);
-}
-
-.card:hover .btn {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hero .btn {
-  background: transparent;
-  border: 2px solid white;
-  color: white;
-}
-
-.hero .btn,
-#turnos .btn,
-#galeria .btn {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
 }
 
 .btn:hover {
   background: #ff4fa3;
 }
 
-.fade {
-  animation: fadeIn 1s ease forwards;
-}
-
-.catalogo {
-  grid-template-columns: repeat(3, 1fr) !important;
-}
-
-.catalogo {
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.catalogo:hover .card {
-  opacity: 0.6;
-}
-
-.catalogo .card:hover {
-  opacity: 1;
-}
-
-.img-placeholder {
-  height: 130px !important;
-}
-
-.card:hover .btn {
+.hero .btn,
+#turnos .btn,
+#galeria .btn {
   opacity: 1;
   transform: translateY(0);
 }
 
-@media (max-width: 768px) {
-  .catalogo {
-    grid-template-columns: 1fr; /* 1 tarjeta por fila en celular */
-  }
-
-  .before-after {
-    height: auto;
-  }
-
-  .card {
-    padding: 10px;
-  }
-}
-
-@media (max-width: 768px) {
-  .btn {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .galeria-grid {
-  max-width: 900px;
-  margin: auto;
+  max-width: 1000px;
+  margin: 30px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 0 10px;
 }
 
 .galeria-card {
   position: relative;
   overflow: hidden;
-  border-radius: 15px;
+  border-radius: 12px;
 }
 
 .before-after {
-  width: 55%;
-  height: 220px;
-  height: 260px;
+  width: 100%;
   position: relative;
   margin-bottom: 20px;
-  
+  overflow: hidden;
+  border-radius: 12px;
+  height: 390px; 
 }
 
 .img-base,
 .img-top {
-  position: absolute;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: clip-path 0.2s ease;
 }
 
 .img-top {
-  clip-path: inset(0 50% 0 0);
-  transition: clip-path 0.3s ease;
+  clip-path: inset(0 50% 0 0); 
 }
 
 .slider {
   position: absolute;
-  bottom: -10px;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 80%;
-  left: 10%;
+  z-index: 10;
 }
 
 .galeria-extra {
@@ -295,33 +218,9 @@ html {
 }
 
 .galeria-extra.show {
-  max-height: 500px; /* ajusta según el tamaño de tus tarjetas */
+  max-height: 600px;
   opacity: 1;
-}
-
-.hidden {
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
   transition: all 0.5s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes aparecer {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-#galeria .btn {
-  opacity: 1;
-  transform: translateY(0);
-  margin-top: 20px;
 }
 
 footer {
@@ -329,6 +228,15 @@ footer {
   padding: 20px;
   text-align: center;
   font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .catalogo, .galeria-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero h2 {
+    font-size: 2rem;
+  }
 }
 
 .recomendar-mama {
@@ -348,12 +256,14 @@ footer {
 }
 
 .recomendar-mama .btn {
+  display: inline-block;
   background: var(--rosa-medio);
   color: white;
   padding: 10px 20px;
-  border-radius: 20px;
+  border-radius: 25px; 
   text-decoration: none;
   transition: 0.3s;
+  white-space: nowrap; 
 }
 
 .recomendar-mama .btn:hover {
@@ -361,6 +271,7 @@ footer {
   transform: scale(1.05);
   box-shadow: 0 10px 25px rgba(255,105,180,0.35);
 }
+
 </style>
 </head>
 <body>
@@ -399,7 +310,7 @@ footer {
     <div class="card fade">
       <img src="img/clasicas.jpeg" class="img-real">
       <h3>Clásicas</h3>
-      <p>Extensiones pelo x pelo, Efecto natural y delica</p>
+      <p>Extensiones pelo x pelo, Efecto natural y delicado</p>
       <p>$ 14.000</p>
 
       <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Clasicas%20💕" class="btn">Reservar</a>
@@ -536,7 +447,7 @@ footer {
 <button class="btn" onclick="toggleGaleria()">Ver más</button>
 
 <div class="recomendar-mama">
-  <p>✨ Si querés cuidados de uñas y tratamientos capilares, visitá esta web:</p>
+  <p>✨ Si querés servicio de uñas y tratamientos capilares, visitá esta web:</p>
   <a href="https://kiara287.github.io/Nails/" target="_blank" class="btn">Ir a su web 💜</a>
 </div>
 </section>
@@ -555,6 +466,7 @@ footer {
 document.querySelectorAll(".slider").forEach(slider => {
   slider.addEventListener("input", function() {
     const imgTop = this.parentElement.querySelector(".img-top");
+
     imgTop.style.clipPath = `inset(0 ${100 - this.value}% 0 0)`;
   });
 });
