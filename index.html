@@ -70,10 +70,10 @@ html {
 }
 
 .hero {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
+  margin-left: 0;
   background: linear-gradient(135deg, var(--rosa-medio), var(--rosa-claro));
-  color: white; 
+  color: white;
   padding: 50px 10px;
 }
 
@@ -358,8 +358,8 @@ footer {
 }
 
 .footer {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
+  margin-left: 0;
   margin-top: 60px;
   padding: 30px 20px;
   text-align: center;
@@ -765,20 +765,25 @@ function toggleGaleria() {
   const algunaVisible = extras.some(extra => extra.classList.contains("show"));
 
   if(!algunaVisible) {
-    
     extras.forEach((extra, index) => {
+      extra.classList.remove("hidden"); // 👈 IMPORTANTE
       setTimeout(() => {
         extra.classList.add("show");
-      }, index * 150); 
+      }, index * 150);
     });
     btn.textContent = "Ver menos";
   } else {
-    
     extras.reverse().forEach((extra, index) => {
       setTimeout(() => {
         extra.classList.remove("show");
-      }, index * 100); 
+      }, index * 100);
     });
+
+    // después de la animación los ocultamos de nuevo
+    setTimeout(() => {
+      extras.forEach(extra => extra.classList.add("hidden"));
+    }, extras.length * 100);
+
     btn.textContent = "Ver más";
   }
 }
