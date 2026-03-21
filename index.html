@@ -86,7 +86,8 @@ html {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
   max-width: 1000px;
-  margin-top: 30px;
+  margin: 0 auto;
+  padding: 0 10px;
 }
 
 @media (max-width: 900px) {
@@ -134,12 +135,17 @@ html {
 
 
 
-.img-real {
+.img-real, .img-base, .img-top {
   width: 100%;
-  aspect-ratio: 7 / 8;
-  object-fit: cover;
+  height: auto;
   border-radius: 15px;
-  margin-bottom: 10px;
+}
+
+.before-after {
+  width: 100%;
+  height: auto;
+  position: relative;
+  margin-bottom: 20px;
 }
 
 .img-placeholder {
@@ -218,6 +224,20 @@ html {
 .card:hover .btn {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .catalogo {
+    grid-template-columns: 1fr; /* 1 tarjeta por fila en celular */
+  }
+
+  .before-after {
+    height: auto;
+  }
+
+  .card {
+    padding: 10px;
+  }
 }
 
 @media (max-width: 768px) {
