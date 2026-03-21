@@ -23,7 +23,7 @@ body {
 header {
   background: rgba(255,255,255,0.8);
   backdrop-filter: blur(10px);
-  padding: 5px 30px;
+  padding: 10px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -71,11 +71,13 @@ html {
 .hero {
   background: linear-gradient(135deg, var(--rosa-medio), var(--rosa-claro));
   color: white; 
+  padding: 80px 20px;
   
 }
 
 .hero h2 {
   font-size: 2.5rem;
+  margin-bottom: 10px;
   animation: fadeIn 1s ease-in;
 }
 
@@ -83,6 +85,7 @@ html {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
+  max-width: 1000px;
   margin-top: 30px;
 }
 
@@ -105,27 +108,38 @@ html {
   border-radius: 20px;
   padding: 8px;
   box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   position: relative;
   overflow: hidden;
-}
-
-.card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 25px rgba(0,0,0,0.15);
-}
-
-.card {
   opacity: 0;
   transform: translateY(20px);
   animation: aparecer 0.10s forwards;
 }
 
-@keyframes aparecer {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 30px rgba(255,105,180,0.35);
+}
+
+.card h3 {
+  color: var(--rosa-medio);
+  text-shadow: 0 0 8px rgba(255, 182, 193, 0.6);
+  margin: 10px 0 5px;
+}
+
+.card p {
+  color: #666;
+  margin: 5px 0;
+}
+
+
+
+.img-real {
+  width: 100%;
+  aspect-ratio: 7 / 8;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 10px;
 }
 
 .img-placeholder {
@@ -153,52 +167,34 @@ html {
   transform: translateY(5px);
 }
 
+.card:hover .btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .hero .btn {
   background: transparent;
   border: 2px solid white;
   color: white;
 }
 
+.hero .btn,
+#turnos .btn,
+#galeria .btn {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
 
 .btn:hover {
   background: #ff4fa3;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 .fade {
   animation: fadeIn 1s ease forwards;
 }
 
-footer {
-  background: var(--blanco);
-  padding: 20px;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
 .catalogo {
   grid-template-columns: repeat(3, 1fr) !important;
-}
-
-@media (max-width: 900px) {
-  .catalogo {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-}
-
-@media (max-width: 500px) {
-  .catalogo {
-    grid-template-columns: 1fr !important;
-  }
-}
-
-.card:hover {
-  transform: translateY(-10px) scale(1.0) !important;
-  box-shadow: 0 20px 30px rgba(255,105,180,0.35) !important;
 }
 
 .catalogo {
@@ -215,32 +211,8 @@ footer {
   opacity: 1;
 }
 
-.card {
-  padding: 8px !important;
-}
-
 .img-placeholder {
   height: 130px !important;
-}
-
-.card h3 {
-  color: var(--rosa-medio);
-  text-shadow: 0 0 8px rgba(255, 182, 193, 0.6);
-  margin: 10px 0 5px;
-}
-
-.card p {
-  color: #666;
-  margin: 5px 0;
-}
-
-
-.img-real {
-  width: 100%;
-  aspect-ratio: 7 / 8;
-  object-fit: cover;
-  border-radius: 15px;
-  margin-bottom: 10px;
 }
 
 .card:hover .btn {
@@ -255,17 +227,96 @@ footer {
   }
 }
 
-.hero .btn,
-#turnos .btn {
+.galeria-grid {
+  max-width: 900px;
+  margin: auto;
+}
+
+.galeria-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.before-after {
+  width: 55%;
+  height: 220px;
+  height: 260px;
+  position: relative;
+  margin-bottom: 20px;
+  
+}
+
+.img-base,
+.img-top {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-top {
+  clip-path: inset(0 50% 0 0);
+  transition: clip-path 0.3s ease;
+}
+
+.slider {
+  position: absolute;
+  bottom: -10px;
+  width: 80%;
+  left: 10%;
+}
+
+.galeria-extra {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.galeria-extra.show {
+  max-height: 500px; /* ajusta según el tamaño de tus tarjetas */
+  opacity: 1;
+}
+
+.hidden {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#galeria .btn {
   opacity: 1;
   transform: translateY(0);
+  margin-top: 20px;
 }
+
+footer {
+  background: var(--blanco);
+  padding: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Beauty Lashes</h1>
+  <h1>Kiara Lashes</h1>
   <nav>
     <a href="#inicio">Inicio</a>
     <a href="#catalogo">Catálogo</a>
@@ -275,8 +326,8 @@ footer {
 </header>
 
 <section id="inicio" class="hero">
-  <h2>Realzá tu mirada ✨</h2>
-  <p>Extensiones de pestañas con estilo delicado y elegante</p>
+  <h2>Realzá tu mirada conmigo✨</h2>
+  <p>Extensiones de pestañas con un estilo delicado y personalizado!</p>
 
   <p>Turnos disponibles esta semana 💖</p>
   <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20💕" class="btn">Reservar ahora</a>
@@ -289,7 +340,7 @@ footer {
     <div class="card fade">
       <img src="img/lifting.jpeg" class="img-real">
       <h3>Lifting</h3>
-      <p>Arqueado natural de pestañas</p>
+      <p>Arqueado natural que realza tus pestañas sin extensiones</p>
       <p>$ 12.000</p>
 
       <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Lifting%20💕" class="btn">Reservar</a>
@@ -298,7 +349,7 @@ footer {
     <div class="card fade">
       <img src="img/clasicas.jpeg" class="img-real">
       <h3>Clásicas</h3>
-      <p>Efecto natural y delicado</p>
+      <p>Extensiones pelo x pelo, Efecto natural y delica</p>
       <p>$ 14.000</p>
 
       <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Clasicas%20💕" class="btn">Reservar</a>
@@ -307,7 +358,7 @@ footer {
     <div class="card fade">
       <div class="img-placeholder">Imagen aquí</div>
       <h3>Efecto Rímel</h3>
-      <p>.</p>
+      <p>Extensiones con mas volumen, como si se llevara un rimel puesto</p>
       <p>$ 15.000</p>
 
       <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Efecto%20Riemel%20💕" class="btn">Reservar</a>
@@ -316,7 +367,7 @@ footer {
     <div class="card fade">
       <div class="img-placeholder">Imagen aquí</div>
       <h3>Volumen Tecnológico 2D</h3>
-      <p>Volumen sutil y delicado</p>
+      <p>Volumen ligero y delicado, ideal para realzar tu mirada sin exceso</p>
       <p>$ 15.000</p>
 
       <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%202D%20💕" class="btn">Reservar</a>
@@ -325,7 +376,7 @@ footer {
     <div class="card fade">
       <img src="img/tecno 3d.jpeg" class="img-real">
       <h3>Volumen Tecnológico 3D</h3>
-      <p>Acabado mas oscuro con volumen</p>
+      <p>Volumen más marcado con acabado oscuro.</p>
       <p>$ 17.000</p>
 
       <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%203D%20💕" class="btn">Reservar</a>
@@ -334,8 +385,8 @@ footer {
     <div class="card fade">
       <img src="img/tecno 4d yy.jpeg" class="img-real">
       <h3>Volumen Tecnológico 4D (YY) </h3>
-      <p>Brasileras</p>
-      <p>$ Precio</p>
+      <p>Volumen extremo con diseño brasileño</p>
+      <p>$ 17.000</p>
 
       <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%204D%20(YY)s%20💕" class="btn">Reservar</a>
     </div>
@@ -343,7 +394,7 @@ footer {
     <div class="card fade">
       <img src="img/tecno 4d.jpeg" class="img-real">
       <h3>Volumen Tecnológico 4D</h3>
-      <p>.</p>
+      <p>“Acabado con mayor densidad y profundidad</p>
       <p>$ 20.000</p>
 
       <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%204D%20💕" class="btn">Reservar</a>
@@ -352,7 +403,7 @@ footer {
     <div class="card fade">
       <img src="img/tecno 5d.jpeg" class="img-real">
       <h3>Volumen Tecnológico 5D</h3>
-      <p>.</p>
+      <p>Volumen máximo para una mirada dramática y espectacular</p>
       <p>$ 24.000</p>
 
       <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%205D%20💕" class="btn">Reservar</a>
@@ -372,11 +423,67 @@ footer {
 
 <section id="galeria">
   <h2>Galería</h2>
-  <div class="catalogo">
-    <div class="img-placeholder">Foto</div>
-    <div class="img-placeholder">Foto</div>
-    <div class="img-placeholder">Foto</div>
+  <div class="catalogo galeria-grid">
+
+  <div class="galeria-card">
+    <div class="before-after">
+      <img src="img/antes1.jpeg" class="img-base">
+      <img src="img/despues1.jpeg" class="img-top">
+      <input type="range" min="0" max="100" value="50" class="slider">
+    </div>
   </div>
+
+  <div class="galeria-card">
+    <div class="before-after">
+      <img src="img/antes2.jpeg" class="img-base">
+      <img src="img/despues2.jpeg" class="img-top">
+      <input type="range" min="0" max="100" value="50" class="slider">
+    </div>
+  </div>
+
+  <div class="galeria-card">
+    <div class="before-after">
+      <img src="img/antes3.jpeg" class="img-base">
+      <img src="img/despues3.jpeg" class="img-top">
+      <input type="range" min="0" max="100" value="50" class="slider">
+    </div>
+  </div>
+
+  <div class="galeria-extra hidden">
+    <div class="galeria-card">
+      <div class="before-after">
+        <img src="img/antes4.jpeg" class="img-base">
+        <img src="img/despues4.jpeg" class="img-top">
+        <input type="range" min="0" max="100" value="50" class="slider">
+      </div>
+    </div>
+  </div>
+
+  <div class="galeria-extra hidden">
+    <div class="galeria-card">
+      <div class="before-after">
+        <img src="img/antes5.jpeg" class="img-base">
+        <img src="img/despues5.jpeg" class="img-top">
+        <input type="range" min="0" max="100" value="50" class="slider">
+      </div>
+    </div>
+  </div>
+
+  <div class="galeria-extra hidden">
+    <div class="galeria-card">
+      <div class="before-after">
+        <img src="img/antes6.jpeg" class="img-base">
+        <img src="img/despues6.jpeg" class="img-top">
+        <input type="range" min="0" max="100" value="50" class="slider">
+      </div>
+    </div>
+  </div>
+
+  
+
+</div>
+
+<button class="btn" onclick="toggleGaleria()">Ver más</button>
 </section>
 
 <section id="turnos">
@@ -386,8 +493,42 @@ footer {
 </section>
 
 <footer>
-  <p>© 2026 Beauty Lashes</p>
+  <p>© 2026 Kiara Lashes</p>
 </footer>
+
+<script>
+document.querySelectorAll(".slider").forEach(slider => {
+  slider.addEventListener("input", function() {
+    const imgTop = this.parentElement.querySelector(".img-top");
+    imgTop.style.clipPath = `inset(0 ${100 - this.value}% 0 0)`;
+  });
+});
+
+function toggleGaleria() {
+  const extras = Array.from(document.querySelectorAll(".galeria-extra"));
+  const btn = document.querySelector("#galeria .btn");
+  
+  const algunaVisible = extras.some(extra => extra.classList.contains("show"));
+
+  if(!algunaVisible) {
+    
+    extras.forEach((extra, index) => {
+      setTimeout(() => {
+        extra.classList.add("show");
+      }, index * 150); 
+    });
+    btn.textContent = "Ver menos";
+  } else {
+    
+    extras.reverse().forEach((extra, index) => {
+      setTimeout(() => {
+        extra.classList.remove("show");
+      }, index * 100); 
+    });
+    btn.textContent = "Ver más";
+  }
+}
+</script>
 
 </body>
 </html>
