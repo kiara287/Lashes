@@ -1,878 +1,790 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catálogo de Pestañas</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script&display=swap" rel="stylesheet">
+<title>Kiara Lashes | Catalogo de pestanas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Parisienne&display=swap" rel="stylesheet">
 <style>
 :root {
-  --rosa-claro: #ffe4ec;
-  --rosa-medio: #ffb6c1;
-  --rosa-fuerte: #ff69b4;
-  --blanco: #ffffff;
+  --rose-50: #fff4f8;
+  --rose-100: #ffe8f1;
+  --rose-200: #ffd3e4;
+  --rose-300: #ffb5d2;
+  --rose-400: #ff8ebb;
+  --rose-500: #ff5fa3;
+  --rose-600: #f03c8d;
+  --rose-700: #cc2a73;
+  --ink-900: #352236;
+  --ink-700: #684d66;
+  --ink-500: #8d7489;
+  --white: #ffffff;
+  --glass: rgba(255, 255, 255, 0.68);
+  --glass-strong: rgba(255, 255, 255, 0.84);
+  --shadow-soft: 0 20px 60px rgba(240, 60, 141, 0.14);
+  --shadow-card: 0 18px 40px rgba(96, 25, 72, 0.12);
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --container: min(1160px, calc(100vw - 32px));
 }
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: 'Poppins', sans-serif;
-  background: var(--rosa-claro);
-  color: #444;
-}
-
-header {
-  background: rgba(255,255,255,0.85);
-  backdrop-filter: blur(10px);
-  padding: 10px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 6px 20px rgba(255,105,180,0.15);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
-
-header h1 {
-  font-family: 'Dancing Script', cursive;
-  color: var(--rosa-fuerte);
-  font-size: 2rem;
-}
-
-nav a {
-  margin: 0 8px;
-  text-decoration: none;
-  color: #555;
-  font-weight: 500;
-  transition: 0.3s;
-}
-
-nav a:hover {
-  color: var(--rosa-fuerte);
-}
-
-section {
-  padding: 60px 15px;
-  text-align: center;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--rosa-fuerte);
-  border-radius: 10px;
-}
-
-.hero {
-  width: 100%;
-  margin-left: 0;
-  background: linear-gradient(135deg, var(--rosa-medio), var(--rosa-claro));
-  color: white;
-  padding: 50px 10px;
-}
-
-.hero h2 {
-  font-size: 2.3rem;
-  margin-bottom: 10px;
-}
-
-.hero p {
-  font-size: 1.1rem;
-  margin-bottom: 15px;
-}
-
-.catalogo {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 10px;
-}
-
-.card {
-  background: rgba(255,255,255,0.9);
-  border-radius: 15px;
-  padding: 15px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 30px rgba(255,105,180,0.25);
-  filter: brightness(1.05);
-}
-
-.card h3 {
-  color: var(--rosa-medio);
-  text-shadow: 0 0 6px rgba(255, 182, 193, 0.5);
-  margin: 10px 0 5px;
-  font-size: 1.2rem;
-}
-
-.card p {
-  color: #666;
-  margin: 5px 0;
-  font-size: 0.95rem;
-}
-
-.img-real, .img-placeholder {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  margin-bottom: 10px;
-}
-
-.img-placeholder {
-  background: var(--rosa-claro);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--rosa-fuerte);
-  font-size: 0.9rem;
-  height: 160px;
-}
-
-.btn {
-  background: var(--rosa-medio);
-  color: white;
-  padding: 10px 20px;
-  border-radius: 20px;
-  text-decoration: none;
-  display: inline-block;
-  margin-top: 8px;
-  transition: 0.3s;
-}
-
-.btn:hover {
-  background: #ff4fa3;
-}
-
-.hero .btn,
-#turnos .btn,
-#galeria .btn {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.galeria-grid {
-  max-width: 1000px;
-  margin: 30px auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-  padding: 0 10px;
-}
-
-.galeria-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.before-after {
-  width: 100%;
-  position: relative;
-  margin-bottom: 20px;
-  overflow: hidden;
-  border-radius: 12px;
-  height: 390px; 
-}
-
-.img-base,
-.img-top {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: absolute;
-  top: 0;
-  left: 0;
-  transition: clip-path 0.2s ease;
-}
-
-.img-top {
-  clip-path: inset(0 50% 0 0); 
-}
-
-.slider {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80%;
-  z-index: 10;
-}
-
-.galeria-extra {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: all 0.5s ease;
-}
-
-.galeria-extra.show {
-  max-height: 600px;
-  opacity: 1;
-  transition: all 0.5s ease;
-}
-
-footer {
-  background: var(--blanco);
-  padding: 20px;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
-@media (max-width: 768px) {
-  .catalogo, .galeria-grid {
-    grid-template-columns: 1fr;
-  }
-  .hero h2 {
-    font-size: 2rem;
-  }
-}
-
-.recomendar-mama {
-  margin-top: 40px;
-  text-align: center;
-  background: rgba(255,182,193,0.15);
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(255,105,180,0.2);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.recomendar-mama p {
-  margin: 0 0 10px 0;
-  font-weight: 500;
-  color: #444;
-}
-
-.recomendar-mama .btn {
-  display: inline-block;
-  background: var(--rosa-medio);
-  color: white;
-  padding: 10px 20px;
-  border-radius: 25px; 
-  text-decoration: none;
-  transition: 0.3s;
-  white-space: nowrap; 
-}
-
-.recomendar-mama .btn:hover {
-  background: #ff4fa3;
-  transform: scale(1.05);
-  box-shadow: 0 10px 25px rgba(255,105,180,0.35);
-}
-
-
-
-#faq {
-  max-width: 900px;
-  margin: 60px auto;
-  padding: 20px;
-  text-align: left;
-}
-
-.faq-title {
-  font-family: 'Dancing Script', cursive;
-  font-size: 2rem;
-  color: var(--rosa-fuerte);
-  cursor: pointer;
-  display: flex;
-  justify-content: center; /* centra texto y flecha */
-  align-items: center;
-  gap: 10px; /* separación entre texto y flecha */
-  user-select: none;
-}
-
-.faq-container {
-  margin-top: 20px;
-}
-
-.faq-item {
-  background: rgba(255,182,193,0.15);
-  margin-bottom: 10px;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 6px 15px rgba(255,105,180,0.2);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.faq-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 25px rgba(255,105,180,0.35);
-}
-
-.faq-question {
-  padding: 15px 20px;
-  font-weight: 600;
-  font-size: 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  user-select: none;
-}
-
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  padding: 0 20px;
-  font-size: 0.95rem;
-  color: #444;
-  transition: all 0.4s ease;
-  line-height: 1.5;
-}
-
-/* Flechitas */
-.arrow, .main-arrow {
-  transition: transform 0.3s ease;
-  font-weight: bold;
-}
-
-.faq-item.active .faq-answer {
-  max-height: 200px; /* ajusta según contenido */
-  padding: 15px 20px;
-}
-
-.faq-item.active .arrow {
-  transform: rotate(90deg);
-}
-
-.faq-container.show + .main-arrow {
-  transform: rotate(180deg);
-}
-
-.hidden {
-  display: none;
-}
-
-.footer {
-  width: 100%;
-  margin-left: 0;
-  margin-top: 60px;
-  padding: 30px 20px;
-  text-align: center;
-  background: linear-gradient(135deg, var(--rosa-claro), #fff);
-  border-top: 1px solid rgba(255,182,193,0.3);
-}
-
-.footer h2 {
-  font-family: 'Dancing Script', cursive;
-  color: var(--rosa-fuerte);
-  margin-bottom: 5px;
-}
-
-.footer .frase {
-  color: #666;
-  font-size: 0.95rem;
-  margin-bottom: 20px;
-}
-
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
-}
-
-.link-mama {
-  font-size: 0.9rem;
-  color: var(--rosa-fuerte);
-  text-decoration: none;
-  transition: 0.3s;
-}
-
-.link-mama:hover {
-  text-decoration: underline;
-}
-
-.copy {
-  margin-top: 20px;
-  font-size: 0.8rem;
-  color: #999;
-}
-
-body {
+  min-width: 320px;
+  font-family: "Outfit", sans-serif;
+  color: var(--ink-900);
+  background:
+    radial-gradient(circle at top left, rgba(255, 143, 186, 0.35), transparent 32%),
+    radial-gradient(circle at 85% 12%, rgba(255, 205, 225, 0.9), transparent 20%),
+    linear-gradient(180deg, #fffafc 0%, #fff2f7 35%, #fff8fb 100%);
   overflow-x: hidden;
 }
-
-.direccion {
-  font-size: 0.95rem;
-  color: #555;
-  margin: 10px 0;
-}
-
-.whatsapp-float {
+body::before,
+body::after {
+  content: "";
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: #ff69b4; /* rosa */
-  color: white;
-  font-size: 1.5rem;
-  width: 55px;
-  height: 55px;
+  inset: auto;
+  width: 360px;
+  height: 360px;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  box-shadow: 0 8px 20px rgba(255,105,180,0.4);
-  z-index: 999;
-  transition: all 0.3s ease;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: -1;
 }
-
-.whatsapp-float:hover {
-  transform: scale(1.1);
-  background: #ff4fa3;
+body::before {
+  top: -80px;
+  left: -120px;
+  background: rgba(255, 126, 176, 0.24);
+  animation: floatGlow 12s ease-in-out infinite;
 }
-
+body::after {
+  right: -120px;
+  bottom: 8%;
+  background: rgba(255, 203, 223, 0.42);
+  animation: floatGlow 16s ease-in-out infinite reverse;
+}
+a { color: inherit; }
+img { display: block; width: 100%; }
+button, input { font: inherit; }
+::selection { background: rgba(255, 95, 163, 0.22); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: rgba(255, 232, 241, 0.9); }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--rose-400), var(--rose-600)); border-radius: 999px; }
+.shell { width: var(--container); margin: 0 auto; }
+.section { padding: 96px 0; }
+.section-heading { display: grid; gap: 14px; margin-bottom: 34px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px; width: fit-content; padding: 8px 14px;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.72); color: var(--rose-700);
+  font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  box-shadow: 0 10px 30px rgba(255, 95, 163, 0.1);
+}
+.eyebrow::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: linear-gradient(180deg, var(--rose-400), var(--rose-600));
+  box-shadow: 0 0 16px rgba(255, 95, 163, 0.55);
+}
+.section h2, .hero-copy h2, .cta-box h2 {
+  margin: 0; font-size: clamp(2rem, 4vw, 4.5rem); line-height: 0.95; letter-spacing: -0.04em;
+}
+.section p, .hero-copy p, .cta-box p {
+  margin: 0; color: var(--ink-700); font-size: 1.02rem; line-height: 1.7;
+}
+.script {
+  display: block; font-family: "Parisienne", cursive; color: var(--rose-600);
+  font-size: clamp(2rem, 4.8vw, 4.8rem); line-height: 1; letter-spacing: 0;
+}
+.site-header { position: sticky; top: 0; z-index: 1000; padding: 16px 0; }
+.nav-shell {
+  width: var(--container); margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; padding: 14px 18px; border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(18px); border-radius: 999px;
+  box-shadow: 0 14px 40px rgba(93, 37, 73, 0.08);
+}
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand-mark {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 16px; color: var(--white);
+  background: linear-gradient(135deg, var(--rose-500), var(--rose-700));
+  box-shadow: 0 14px 30px rgba(240, 60, 141, 0.26); font-weight: 800;
+}
+.brand-text { display: grid; gap: 2px; }
+.brand-name { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.03em; }
+.brand-subtitle { color: var(--ink-500); font-size: 0.82rem; }
+.nav { display: flex; align-items: center; gap: 8px; }
+.nav a {
+  position: relative; padding: 12px 15px; text-decoration: none; color: var(--ink-700); border-radius: 999px;
+  font-size: 0.95rem; font-weight: 600; transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.nav a:hover, .nav a.active { background: rgba(255, 95, 163, 0.11); color: var(--rose-700); transform: translateY(-1px); }
+.nav-cta {
+  display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--rose-500), var(--rose-700)); color: var(--white);
+  font-weight: 700; text-decoration: none; box-shadow: 0 12px 26px rgba(240, 60, 141, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.nav-cta:hover, .btn:hover, .filter-chip:hover, .gallery-toggle:hover, .faq-question:hover { transform: translateY(-2px); }
 .menu-toggle {
-  display: none;
-  font-size: 1.8rem;
-  cursor: pointer;
-  color: var(--rosa-fuerte);
+  display: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 95, 163, 0.1);
+  color: var(--rose-700); cursor: pointer;
 }
-
-/* modo celular */
-@media (max-width: 768px) {
-
-  .menu-toggle {
-    display: block;
-  }
-
+.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+  display: block; width: 18px; height: 2px; margin: 0 auto; border-radius: 999px; background: currentColor;
+  transition: transform 0.25s ease, opacity 0.25s ease; content: "";
+}
+.menu-toggle span::before { transform: translateY(-6px); }
+.menu-toggle span::after { transform: translateY(4px); }
+.menu-toggle.active span { background: transparent; }
+.menu-toggle.active span::before { transform: translateY(0) rotate(45deg); }
+.menu-toggle.active span::after { transform: translateY(-2px) rotate(-45deg); }
+.hero { position: relative; padding: 34px 0 48px; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; }
+.hero-copy, .hero-visual, .panel, .service-card, .gallery-frame, .cta-box, .faq-panel, .info-card {
+  position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.72); background: var(--glass);
+  backdrop-filter: blur(22px); box-shadow: var(--shadow-soft);
+}
+.hero-copy { padding: clamp(28px, 5vw, 52px); border-radius: var(--radius-xl); }
+.hero-copy::before, .hero-visual::before, .panel::before, .service-card::before, .gallery-frame::before, .cta-box::before, .faq-panel::before, .info-card::before {
+  content: ""; position: absolute; inset: -40% auto auto -10%; width: 160px; height: 160px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7), transparent 70%); opacity: 0.65; pointer-events: none;
+}
+.hero-copy p { max-width: 55ch; margin-top: 18px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.btn, .btn-secondary, .gallery-toggle, .filter-chip {
+  border: 0; border-radius: 999px; cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; text-decoration: none;
+  color: var(--white); background: linear-gradient(135deg, var(--rose-500), var(--rose-700)); font-weight: 700;
+  box-shadow: 0 16px 30px rgba(240, 60, 141, 0.24);
+}
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; text-decoration: none;
+  color: var(--rose-700); background: rgba(255, 255, 255, 0.72); font-weight: 700;
+}
+.hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.stat { padding: 16px; border-radius: 22px; background: rgba(255, 255, 255, 0.76); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65); }
+.stat strong { display: block; margin-bottom: 6px; font-size: 1.35rem; color: var(--rose-700); }
+.stat span { color: var(--ink-700); font-size: 0.92rem; }
+.hero-visual { padding: 24px; border-radius: var(--radius-xl); }
+.visual-stack { position: relative; display: grid; gap: 18px; min-height: 560px; }
+.main-portrait {
+  position: relative; min-height: 100%; border-radius: 30px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 221, 235, 0.7), rgba(255, 255, 255, 0.82));
+}
+.main-portrait img {
+  height: 100%; min-height: 510px; object-fit: cover; object-position: center; filter: saturate(1.04) contrast(1.03);
+}
+.floating-card, .floating-badge {
+  position: absolute; border-radius: 24px; background: var(--glass-strong); border: 1px solid rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px); box-shadow: var(--shadow-card);
+}
+.floating-card { left: -10px; bottom: 28px; width: min(78%, 260px); padding: 18px; animation: floatCard 7s ease-in-out infinite; }
+.floating-card strong, .floating-badge strong { display: block; font-size: 1rem; margin-bottom: 6px; }
+.floating-card p, .floating-badge p { font-size: 0.9rem; line-height: 1.5; color: var(--ink-700); }
+.floating-badge { top: 26px; right: -4px; width: min(56%, 210px); padding: 14px 16px; animation: floatCard 6s ease-in-out infinite reverse; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.hero-tag {
+  padding: 10px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.74); color: var(--ink-700);
+  font-size: 0.9rem; font-weight: 600;
+}
+.spotlight {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 255, 255, 0.42), transparent 38%);
+  pointer-events: none;
+}
+.info-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.info-card { padding: 22px; border-radius: 24px; }
+.info-card strong { display: block; margin-bottom: 8px; font-size: 1rem; }
+.catalog-shell { display: grid; gap: 24px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; }
+.filter-chip {
+  padding: 12px 18px; background: rgba(255, 255, 255, 0.72); color: var(--ink-700); font-weight: 700;
+  box-shadow: 0 10px 24px rgba(240, 60, 141, 0.08);
+}
+.filter-chip.active {
+  background: linear-gradient(135deg, var(--rose-500), var(--rose-700)); color: var(--white);
+  box-shadow: 0 16px 30px rgba(240, 60, 141, 0.22);
+}
+.catalog-note { color: var(--ink-500); font-size: 0.95rem; }
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.service-card {
+  display: grid; grid-template-rows: auto 1fr; border-radius: 28px; box-shadow: var(--shadow-card);
+  transform-style: preserve-3d; transition: transform 0.28s ease, box-shadow 0.28s ease, opacity 0.28s ease;
+}
+.service-card:hover { box-shadow: 0 24px 48px rgba(110, 27, 78, 0.18); }
+.service-card.is-hidden { display: none; }
+.service-media { position: relative; aspect-ratio: 4 / 4.3; overflow: hidden; }
+.service-media img, .placeholder-art { width: 100%; height: 100%; object-fit: cover; }
+.service-media img { transform: scale(1.01); transition: transform 0.5s ease, filter 0.5s ease; }
+.service-card:hover .service-media img { transform: scale(1.06); filter: saturate(1.06); }
+.placeholder-art {
+  display: grid; place-items: center; padding: 20px; text-align: center; color: var(--rose-700);
+  background: radial-gradient(circle at top, rgba(255, 255, 255, 0.9), transparent 44%), linear-gradient(180deg, rgba(255, 181, 210, 0.75), rgba(255, 241, 247, 0.98));
+  font-weight: 700;
+}
+.service-badges { position: absolute; inset: 16px 16px auto; display: flex; justify-content: space-between; gap: 10px; }
+.service-badge, .service-price {
+  display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(18px); font-size: 0.8rem; font-weight: 800; color: var(--rose-700);
+}
+.service-price { color: var(--ink-900); }
+.service-content { display: grid; gap: 16px; padding: 22px; }
+.service-content h3 { margin: 0; font-size: 1.35rem; letter-spacing: -0.03em; }
+.service-content p { margin: 0; color: var(--ink-700); line-height: 1.65; }
+.service-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+.service-meta span {
+  padding: 8px 12px; border-radius: 999px; background: rgba(255, 95, 163, 0.08); color: var(--ink-700);
+  font-size: 0.87rem; font-weight: 600;
+}
+.service-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mini-link { color: var(--rose-700); font-weight: 700; text-decoration: none; }
+.panel { padding: 28px; border-radius: var(--radius-xl); }
+.process-grid, .gallery-grid, .faq-grid, .footer-grid { display: grid; gap: 20px; }
+.process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.process-step { padding: 26px; border-radius: 26px; background: rgba(255, 255, 255, 0.72); }
+.process-step strong {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 16px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--rose-500), var(--rose-700)); color: var(--white);
+}
+.gallery-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.gallery-item { display: grid; gap: 14px; }
+.gallery-item.extra {
+  max-height: 0; opacity: 0; overflow: hidden; transform: translateY(24px);
+  transition: max-height 0.45s ease, opacity 0.45s ease, transform 0.45s ease;
+}
+.gallery-item.extra.show { max-height: 520px; opacity: 1; transform: translateY(0); }
+.gallery-frame { padding: 16px; border-radius: 28px; }
+.before-after {
+  position: relative; height: 390px; border-radius: 22px; overflow: hidden; background: #f9dbe7;
+}
+.img-base, .img-top { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.img-top { clip-path: inset(0 50% 0 0); }
+.compare-line {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: rgba(255, 255, 255, 0.92);
+  transform: translateX(-50%); pointer-events: none; box-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
+}
+.compare-handle {
+  position: absolute; top: 50%; left: 50%; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--rose-700); background: rgba(255, 255, 255, 0.92); box-shadow: 0 12px 30px rgba(105, 29, 74, 0.24);
+  transform: translate(-50%, -50%); pointer-events: none; font-weight: 800;
+}
+.slider { position: absolute; inset: auto 24px 18px; width: calc(100% - 48px); accent-color: var(--rose-600); }
+.gallery-copy { padding: 0 6px; }
+.gallery-copy strong { display: block; margin-bottom: 6px; font-size: 1rem; }
+.gallery-copy span { color: var(--ink-700); font-size: 0.94rem; }
+.gallery-actions { display: flex; justify-content: center; margin-top: 28px; }
+.gallery-toggle { padding: 14px 20px; background: rgba(255, 255, 255, 0.76); color: var(--rose-700); font-weight: 800; box-shadow: 0 12px 24px rgba(240, 60, 141, 0.12); }
+.faq-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
+.faq-panel { padding: 30px; border-radius: var(--radius-xl); }
+.faq-list { display: grid; gap: 14px; }
+.faq-item {
+  border-radius: 22px; overflow: hidden; background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 12px 26px rgba(97, 34, 74, 0.08);
+}
+.faq-question {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 22px;
+  text-align: left; border: 0; background: transparent; color: var(--ink-900); font-weight: 700; cursor: pointer;
+}
+.faq-question span:last-child {
+  flex-shrink: 0; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(255, 95, 163, 0.08); color: var(--rose-700); transition: transform 0.25s ease, background 0.25s ease;
+}
+.faq-answer {
+  max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 22px;
+  color: var(--ink-700); line-height: 1.7;
+}
+.faq-item.active .faq-answer { padding: 0 22px 20px; }
+.faq-item.active .faq-question span:last-child { transform: rotate(45deg); background: rgba(255, 95, 163, 0.16); }
+.cta-box { padding: clamp(28px, 5vw, 50px); border-radius: var(--radius-xl); }
+.cta-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: center; }
+.cta-points { display: grid; gap: 12px; }
+.cta-points div { padding: 16px 18px; border-radius: 20px; background: rgba(255, 255, 255, 0.72); }
+.recommend-card {
+  display: grid; gap: 14px; padding: 24px; border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 235, 243, 0.96));
+  box-shadow: 0 18px 40px rgba(240, 60, 141, 0.12);
+}
+.recommend-card strong { font-size: 1.1rem; }
+.footer { padding: 32px 0 48px; }
+.footer-shell {
+  width: var(--container); margin: 0 auto; padding: 26px; border-radius: 32px; border: 1px solid rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(18px); box-shadow: 0 14px 32px rgba(94, 31, 70, 0.08);
+}
+.footer-grid { grid-template-columns: 1.2fr 0.8fr; align-items: center; }
+.footer-copy { color: var(--ink-500); font-size: 0.92rem; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.footer-links a { text-decoration: none; color: var(--rose-700); font-weight: 700; }
+.whatsapp-float {
+  position: fixed; right: 20px; bottom: 20px; z-index: 1000; width: 62px; height: 62px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--white); background: linear-gradient(135deg, var(--rose-500), var(--rose-700));
+  box-shadow: 0 20px 30px rgba(240, 60, 141, 0.3); transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.whatsapp-float:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 24px 36px rgba(240, 60, 141, 0.36); }
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+@keyframes floatGlow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(20px, 12px, 0) scale(1.06); }
+}
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@media (max-width: 980px) {
+  .hero-grid, .faq-grid, .cta-grid, .footer-grid { grid-template-columns: 1fr; }
+  .info-band, .process-grid { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visual-stack { min-height: auto; }
+  .main-portrait img { min-height: 420px; }
+  .footer-links { justify-content: flex-start; }
+}
+@media (max-width: 820px) {
+  .site-header { padding-top: 12px; }
+  .nav-shell { position: relative; border-radius: 28px; }
+  .menu-toggle { display: grid; place-items: center; }
   .nav {
-    position: absolute;
-    top: 70px;
-    right: 20px;
-    background: white;
-    border-radius: 15px;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-
-    opacity: 0;
-    transform: translateY(-10px);
-    pointer-events: none;
-    transition: 0.3s;
+    position: absolute; top: calc(100% + 10px); left: 0; right: 0; padding: 12px; border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.78); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(18px);
+    box-shadow: 0 20px 40px rgba(93, 37, 73, 0.12); display: grid; opacity: 0; transform: translateY(-12px);
+    pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
   }
-
-  .nav.active {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: all;
-  }
-
-  .nav a {
-    margin: 0;
-  }
+  .nav.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .nav-cta { display: none; }
 }
-
+@media (max-width: 640px) {
+  .section { padding: 78px 0; }
+  .hero { padding-top: 18px; }
+  .hero-copy, .hero-visual, .panel, .faq-panel, .cta-box, .footer-shell { border-radius: 24px; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .hero-actions, .toolbar { align-items: stretch; }
+  .hero-actions > *, .toolbar > *, .gallery-toggle, .btn, .btn-secondary { width: 100%; }
+  .before-after { height: 320px; }
+  .floating-card, .floating-badge { position: static; width: 100%; animation: none; }
+  .visual-stack { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>Kiara Lashes</h1>
-
-  <div class="menu-toggle">☰</div>
-
-  <nav class="nav">
-    <a href="#inicio">Inicio</a>
-    <a href="#catalogo">Catálogo</a>
-    <a href="#galeria">Galería</a>
-    <a href="#faq">Dudas</a>
-    <a href="#turnos">Turnos</a>
-  </nav>
-</header>
-
-<section id="inicio" class="hero">
-  <h2>Realzá tu mirada conmigo✨</h2>
-  <p>Extensiones de pestañas con un estilo delicado y personalizado!</p>
-
-  <p>Turnos disponibles esta semana 💖</p>
-  <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20💕" class="btn">Reservar ahora</a>
-</section>
-
-<section id="catalogo">
-  <h2>Catálogo</h2>
-  <div class="catalogo">
-
-    <div class="card fade">
-      <img src="img/lifting.jpeg" class="img-real">
-      <h3>Lifting</h3>
-      <p>Arqueado natural que realza tus pestañas sin extensiones</p>
-      <p>$ 12.000</p>
-
-      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Lifting%20💕" class="btn">Reservar</a>
-    </div>
-
-    <div class="card fade">
-      <img src="img/clasicas.jpeg" class="img-real">
-      <h3>Clásicas</h3>
-      <p>Extensiones pelo x pelo, Efecto natural y delicado</p>
-      <p>$ 14.000</p>
-
-      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Clasicas%20💕" class="btn">Reservar</a>
-    </div>
-
-    <div class="card fade">
-      <div class="img-placeholder">Imagen aquí</div>
-      <h3>Efecto Rímel</h3>
-      <p>Extensiones con mas volumen, como si se llevara un rimel puesto</p>
-      <p>$ 15.000</p>
-
-      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Efecto%20Riemel%20💕" class="btn">Reservar</a>
-    </div>
-
-    <div class="card fade">
-      <div class="img-placeholder">Imagen aquí</div>
-      <h3>Volumen Tecnológico 2D</h3>
-      <p>Volumen ligero y delicado, ideal para realzar tu mirada sin exceso</p>
-      <p>$ 15.000</p>
-
-      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%202D%20💕" class="btn">Reservar</a>
-    </div>
-
-    <div class="card fade">
-      <img src="img/tecno 3d.jpeg" class="img-real">
-      <h3>Volumen Tecnológico 3D</h3>
-      <p>Volumen más marcado con acabado oscuro.</p>
-      <p>$ 17.000</p>
-
-      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%203D%20💕" class="btn">Reservar</a>
-    </div>
-
-    <div class="card fade">
-      <img src="img/tecno 4d yy.jpeg" class="img-real">
-      <h3>Volumen Tecnológico 4D (YY) </h3>
-      <p>Volumen extremo con diseño brasileño</p>
-      <p>$ 17.000</p>
-
-      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%204D%20(YY)s%20💕" class="btn">Reservar</a>
-    </div>
-
-    <div class="card fade">
-      <img src="img/tecno 4d.jpeg" class="img-real">
-      <h3>Volumen Tecnológico 4D</h3>
-      <p>Acabado con mayor densidad y profundidad</p>
-      <p>$ 20.000</p>
-
-      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%204D%20💕" class="btn">Reservar</a>
-    </div>
-
-    <div class="card fade">
-      <img src="img/tecno 5d.jpeg" class="img-real">
-      <h3>Volumen Tecnológico 5D</h3>
-      <p>Volumen máximo para una mirada dramática y espectacular</p>
-      <p>$ 24.000</p>
-
-      <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%205D%20💕" class="btn">Reservar</a>
-    </div>
-
-    <div class="card fade">
-      <h3>Retiro</h3>
-      <p>Retiro de extensiones</p>
-      <p>$ 3.000</p>
-      <h3>Service</h3>
-      <p>Mantenimiento de extensiones (15/20 dias)</p>
-      <p>-$ 2.000 del set original</p>
-    </div>
-    
-  </div>
-</section>
-
-<section id="galeria">
-  <h2>Galería</h2>
-  <div class="catalogo galeria-grid">
-
-  <div class="galeria-card">
-    <div class="before-after">
-      <img src="img/antes1.jpeg" class="img-base">
-      <img src="img/despues1.jpeg" class="img-top">
-      <input type="range" min="0" max="100" value="50" class="slider">
-    </div>
-  </div>
-
-  <div class="galeria-card">
-    <div class="before-after">
-      <img src="img/antes2.jpeg" class="img-base">
-      <img src="img/despues2.jpeg" class="img-top">
-      <input type="range" min="0" max="100" value="50" class="slider">
-    </div>
-  </div>
-
-  <div class="galeria-card">
-    <div class="before-after">
-      <img src="img/antes3.jpeg" class="img-base">
-      <img src="img/despues3.jpeg" class="img-top">
-      <input type="range" min="0" max="100" value="50" class="slider">
-    </div>
-  </div>
-
-  <div class="galeria-extra hidden">
-    <div class="galeria-card">
-      <div class="before-after">
-        <img src="img/antes4.jpeg" class="img-base">
-        <img src="img/despues4.jpeg" class="img-top">
-        <input type="range" min="0" max="100" value="50" class="slider">
-      </div>
-    </div>
-  </div>
-
-  <div class="galeria-extra hidden">
-    <div class="galeria-card">
-      <div class="before-after">
-        <img src="img/antes5.jpeg" class="img-base">
-        <img src="img/despues5.jpeg" class="img-top">
-        <input type="range" min="0" max="100" value="50" class="slider">
-      </div>
-    </div>
-  </div>
-
-  <div class="galeria-extra hidden">
-    <div class="galeria-card">
-      <div class="before-after">
-        <img src="img/antes6.jpeg" class="img-base">
-        <img src="img/despues6.jpeg" class="img-top">
-        <input type="range" min="0" max="100" value="50" class="slider">
-      </div>
-    </div>
-  </div>
-
-  
-
-</div>
-
-<button class="btn" onclick="toggleGaleria()">Ver más</button>
-
-<div class="recomendar-mama">
-  <p>✨ Si querés servicio de uñas y tratamientos capilares, visitá esta web:</p>
-  <a href="https://kiara287.github.io/Nails/" target="_blank" class="btn">Ir a su web 💜</a>
-</div>
-</section>
-
-<section id="faq">
-  <h2 class="faq-title">Preguntas Frecuentes <span class="main-arrow">▼</span></h2>
-  <div class="faq-container hidden">
-
-    <div class="faq-item">
-      <div class="faq-question">¿Las extensiones dañan la pestaña natural? <span class="arrow">▶</span></div>
-      <div class="faq-answer">
-        No, siempre que se realicen correctamente y con productos de calidad.
-        Las extensiones se colocan sobre tu pestaña natural sin dañarla, respetando su crecimiento.
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">¿Como elegir el servicio para mi? <span class="arrow">▶</span></div>
-      <div class="faq-answer">
-        Depende del efecto que busques ✨
-        Si querés algo súper natural, las clásicas son ideales.
-        Si preferís más volumen o intensidad, podés optar por efecto rímel o volumen tecnológico.
-        Si no estás segura, no te preocupes: el servicio es personalizado y te ayudare a buscar el efecto para vos 💖
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">¿Cuanto tiempo tarda el servicio? <span class="arrow">▶</span></div>
-      <div class="faq-answer">
-        El tiempo puede variar segun el efecto y la cantidad de pestañas de la clienta, puede durar de 3:00 a 3:30 hs.
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">¿Cuanto tiempo duran las extensiones y el lifting? <span class="arrow">▶</span></div>
-      <div class="faq-answer">
-        Las extensiones suelen durar entre 3 y 5 semanas, dependiendo del cuidado y del ciclo natural de tus pestañas.
-        El lifting puede durar entre 4 y 6 semanas.
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">¿Cada cuanto se recomienda el mantenimiento? <span class="arrow">▶</span></div>
-      <div class="faq-answer">
-        Lo ideal es cada 15 a 20 días.
-        Esto permite mantener el volumen y la forma, rellenando las pestañas que se van cayendo naturalmente ✨
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">¿Como cuidar las extensiones? <span class="arrow">▶</span></div>
-      <div class="faq-answer">
-        Evitar productos a base de aceite, no frotar los ojos y cepillarlas suavemente a diario.
-        También es importante no mojarlas durante las primeras 24 hs.
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">¿Como me preparo antes del turno? <span class="arrow">▶</span></div>
-      <div class="faq-answer">
-        Asistir al turno sin maquillaje o lentes de contacto.
-        También se recomienda evitar consumir cafeína o alcohol horas antes del turno.
-      </div>
-    </div>
-
-  </div>
-
-
-
-<section id="turnos">
-  <h2>Reservá tu turno</h2>
-  <p>Hacé click abajo para agendar</p>
-  <a href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20💕" class="btn">WhatsApp</a>
-</section>
-
-<footer class="footer">
-  <h2>Kiara Lashes ✨</h2>
-
-  <div class="footer-links">
-    <p class="direccion">📍 José C. Paz, Buenos Aires</p>
-    
-    <a href="https://kiara287.github.io/Nails/" class="link-mama">
-      💅 Ver servicios de uñas y tratamientos capilares
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <span class="brand-mark">KL</span>
+      <span class="brand-text">
+        <span class="brand-name">Kiara Lashes</span>
+        <span class="brand-subtitle">Pestañas con estilo y delicadeza</span>
+      </span>
     </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#catalogo">Catalogo</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#faq">Dudas</a>
+      <a href="#turnos">Turnos</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20un%20turno">Reservar</a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <span></span>
+    </button>
   </div>
-
-  <p class="copy">© 2026 Kiara Lashes</p>
+</header>
+<main>
+  <section id="inicio" class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Mirada luminosa</span>
+        <h2>
+          Realza tu mirada con un acabado
+          <span class="script">suave, brillante y a tu medida</span>
+        </h2>
+        <p>
+          Extensiones y lifting con una experiencia mas cuidada desde el primer contacto.
+        </p>
+        <div class="hero-tags">
+          <span class="hero-tag">Diseño personalizado</span>
+          <span class="hero-tag">Acabado natural o intenso</span>
+          <span class="hero-tag">Turnos por WhatsApp</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20un%20turno">Reservar ahora</a>
+          <a class="btn-secondary" href="#catalogo">Ver servicios</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>7+</strong><span>Estilos para elegir segun el efecto que busques</span></div>
+          <div class="stat"><strong>15-20 dias</strong><span>Ideal para mantenimiento del set</span></div>
+          <div class="stat"><strong>3 h aprox.</strong><span>Tiempo estimado de colocacion segun el servicio</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal" id="heroVisual">
+        <div class="spotlight"></div>
+        <div class="visual-stack">
+          <div class="main-portrait"><img src="img/3d.jpeg" alt="Extensiones de pestañas clasicas"></div>
+          <div class="floating-badge">
+            <strong>Turnos de esta semana</strong>
+            <p>Consulta disponibilidad y te ayudo a elegir el set ideal antes de reservar.</p>
+          </div>
+          <div class="floating-card">
+            <strong>Favoritas del momento</strong>
+            <p>Vol Brasilero, volumen 3D y volumen 4D son las opciones mas elegidas para una mirada definida sin perder delicadeza.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="shell info-band reveal">
+      <article class="info-card"><strong>Atencion personalizada</strong><p>Cada set se adapta a tu ojo, a tu estilo y a la intensidad que te haga sentir comoda.</p></article>
+    </div>
+  </section>
+  <section id="catalogo" class="section">
+    <div class="shell catalog-shell">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Servicios</span>
+        <p>Filtra segun el efecto que quieras y recorre cada servicio con una presentacion clara.</p>
+      </div>
+      <div class="toolbar reveal">
+        <div class="filters" role="tablist" aria-label="Filtrar servicios">
+          <button class="filter-chip active" type="button" data-filter="all">Todos</button>
+          <button class="filter-chip" type="button" data-filter="natural">Naturales</button>
+          <button class="filter-chip" type="button" data-filter="volume">Volumen</button>
+          <button class="filter-chip" type="button" data-filter="care">Cuidado</button>
+        </div>
+      </div>
+      <div class="catalog-grid">
+        <article class="service-card reveal tilt-card" data-category="natural">
+          <div class="service-media">
+            <img src="img/lifting.jpeg" alt="Servicio de lifting de pestanas">
+            <div class="service-badges"><span class="service-badge">Natural glow</span><span class="service-price">$14.000</span></div>
+          </div>
+          <div class="service-content">
+            <div><h3>Lifting</h3><p>Arqueado natural para abrir la mirada y realzar tus pestañas sin extensiones.</p></div>
+            <div class="service-meta"><span>Sin extensiones</span><span>Look prolijo</span></div>
+            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Lifting">Reservar</a><a class="mini-link" href="#turnos">Mas info</a></div>
+          </div>
+        </article>
+        <article class="service-card reveal tilt-card" data-category="natural">
+          <div class="service-media">
+            <img src="img/clasicas.jpeg" alt="Servicio de pestanas clasicas">
+            <div class="service-badges"><span class="service-badge">Delicado</span><span class="service-price">$15.000</span></div>
+          </div>
+          <div class="service-content">
+            <div><h3>Clasicas</h3><p>Extensiones pelo por pelo con un efecto limpio, elegante y muy natural.</p></div>
+            <div class="service-meta"><span>Pelo x pelo</span><span>Ideal para empezar</span></div>
+            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Clasicas">Reservar</a><a class="mini-link" href="#faq">Como elegir</a></div>
+          </div>
+        </article>
+        <article class="service-card reveal tilt-card" data-category="volume">
+          <div class="service-media">
+            <div class="placeholder-art">Proximamente con foto real<br>Set con efecto mascara y mas presencia.</div>
+            <div class="service-badges"><span class="service-badge">Impacto suave</span><span class="service-price">$22.000</span></div>
+          </div>
+          <div class="service-content">
+            <div><h3>Rimel Tecnologico</h3><p>Mas definicion y oscuridad, como si llevaras mascara puesta todos los dias.</p></div>
+            <div class="service-meta"><span>Mas intensidad</span><span>Resultado uniforme</span></div>
+            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Efecto%20Rimel">Reservar</a><a class="mini-link" href="#galeria">Ver resultados</a></div>
+          </div>
+        </article>
+        <article class="service-card reveal tilt-card" data-category="volume">
+          <div class="service-media">
+            <div class="placeholder-art">Volumen ligero y aireado<br>Perfecto para un upgrade delicado.</div>
+            <div class="service-badges"><span class="service-badge">Volumen soft</span><span class="service-price">$17.000</span></div>
+          </div>
+          <div class="service-content">
+            <div><h3>Volumen Tecnologico 2D</h3><p>Volumen liviano que suma presencia sin perder naturalidad en la mirada.</p></div>
+            <div class="service-meta"><span>Ligero</span><span>Look equilibrado</span></div>
+            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%202D">Reservar</a><a class="mini-link" href="#faq">Te asesoro</a></div>
+          </div>
+        </article>
+        <article class="service-card reveal tilt-card" data-category="volume">
+          <div class="service-media">
+            <img src="img/3d.jpeg" alt="Volumen tecnologico 3D">
+            <div class="service-badges"><span class="service-badge">Best seller</span><span class="service-price">$20.000</span></div>
+          </div>
+          <div class="service-content">
+            <div><h3>Volumen Tecnologico 3D</h3><p>Mas densidad y un acabado oscuro para una mirada marcada pero sofisticada.</p></div>
+            <div class="service-meta"><span>Volumen medio</span><span>Mas profundidad</span></div>
+            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%203D">Reservar</a><a class="mini-link" href="#experiencia">Ver proceso</a></div>
+          </div>
+        </article>
+        <article class="service-card reveal tilt-card" data-category="volume">
+          <div class="service-media">
+            <img src="img/tecno 4d yy.jpeg" alt="Volumen tecnologico 4D YY">
+            <div class="service-badges"><span class="service-badge">Brazilian vibe</span><span class="service-price">$20.000</span></div>
+          </div>
+          <div class="service-content">
+            <div><h3>Volumen Tecnologico 4D (YY)</h3><p>Volumen extremo con un dibujo llamativo y textura protagonista.</p></div>
+            <div class="service-meta"><span>Diseño YY</span></div>
+            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%204D%20YY">Reservar</a><a class="mini-link" href="#galeria">Antes y despues</a></div>
+          </div>
+        </article>
+        <article class="service-card reveal tilt-card" data-category="volume">
+          <div class="service-media">
+            <img src="img/tecno 4d.jpeg" alt="Volumen tecnologico 4D">
+            <div class="service-badges"><span class="service-badge">Intenso</span><span class="service-price">$22.000</span></div>
+          </div>
+          <div class="service-content">
+            <div><h3>Volumen Tecnologico 4D</h3><p>Mayor densidad y profundidad para una mirada con mas potencia visual.</p></div>
+            <div class="service-meta"><span>Mas densidad</span><span>Acabado oscuro</span></div>
+            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%204D">Reservar</a><a class="mini-link" href="#turnos">Coordinar turno</a></div>
+          </div>
+        </article>
+        <article class="service-card reveal tilt-card" data-category="volume">
+          <div class="service-media">
+            <img src="img/tecno 5d.jpeg" alt="Volumen tecnologico 5D">
+            <div class="service-badges"><span class="service-badge">Max volume</span><span class="service-price">$26.000</span></div>
+          </div>
+          <div class="service-content">
+            <div><h3>Volumen Tecnologico 5D</h3><p>La opcion mas dramatica para quienes aman una mirada super protagonista.</p></div>
+            <div class="service-meta"><span>Impacto alto</span><span>Look glam</span></div>
+            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%205D">Reservar</a><a class="mini-link" href="#faq">Dudas frecuentes</a></div>
+          </div>
+        </article>
+        <article class="service-card reveal tilt-card" data-category="care">
+          <div class="service-media">
+            <div class="placeholder-art">Retiro y service<br>Cuidado para mantener el set impecable.</div>
+            <div class="service-badges"><span class="service-badge">Mantenimiento</span><span class="service-price">Desde $4.000</span></div>
+          </div>
+          <div class="service-content">
+            <div><h3>Retiro y Service</h3><p>Retiro de extensiones o mantenimiento a los 15/20 dias con descuento sobre el set original.</p></div>
+            <div class="service-meta"><span>Retiro: $3.000</span><span>Service: -$2.000</span></div>
+            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20consultar%20por%20retiro%20o%20service">Consultar</a><a class="mini-link" href="#experiencia">Como funciona</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="experiencia" class="section">
+    <div class="shell">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Experiencia</span>
+        <h2>Una navegacion y servicio explicado con claridad</h2>
+        
+      </div>
+      <div class="panel reveal">
+        <div class="process-grid">
+          <article class="process-step"><strong>01</strong><h3>Elegis el estilo</h3><p>Recorre el catalogo, compara intensidades y filtra segun el efecto que buscas.</p></article>
+          <article class="process-step"><strong>02</strong><h3>Te asesoro por WhatsApp</h3><p>Si estas dudando entre varios sets, te ayudo a decidir el mas armonico para vos.</p></article>
+          <article class="process-step"><strong>03</strong><h3>Reserva con confianza</h3><p>Con preguntas frecuentes y antes/despues.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="galeria" class="section">
+    <div class="shell">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Galeria</span>
+        <h2>Resultados interactivos para mostrar el cambio con mas impacto</h2>
+        <p>Desliza cada comparador para ver el antes y despues.</p>
+      </div>
+      <div class="gallery-grid">
+        <article class="gallery-item reveal">
+          <div class="gallery-frame"><div class="before-after"><img src="img/antes1.jpeg" alt="Antes del servicio 1" class="img-base"><img src="img/despues1.jpeg" alt="Despues del servicio 1" class="img-top"><div class="compare-line"></div><div class="compare-handle">&lt;&gt;</div><input class="slider" type="range" min="0" max="100" value="50" aria-label="Comparar antes y despues del caso 1"></div></div>
+          <div class="gallery-copy"></div>
+        </article>
+        <article class="gallery-item reveal">
+          <div class="gallery-frame"><div class="before-after"><img src="img/antes2.jpeg" alt="Antes del servicio 2" class="img-base"><img src="img/despues2.jpeg" alt="Despues del servicio 2" class="img-top"><div class="compare-line"></div><div class="compare-handle">&lt;&gt;</div><input class="slider" type="range" min="0" max="100" value="50" aria-label="Comparar antes y despues del caso 2"></div></div>
+          <div class="gallery-copy"></div>
+        </article>
+        <article class="gallery-item reveal">
+          <div class="gallery-frame"><div class="before-after"><img src="img/antes3.jpeg" alt="Antes del servicio 3" class="img-base"><img src="img/despues3.jpeg" alt="Despues del servicio 3" class="img-top"><div class="compare-line"></div><div class="compare-handle">&lt;&gt;</div><input class="slider" type="range" min="0" max="100" value="50" aria-label="Comparar antes y despues del caso 3"></div></div>
+          <div class="gallery-copy"></div>
+        </article>
+        <article class="gallery-item extra">
+          <div class="gallery-frame"><div class="before-after"><img src="img/antes4.jpeg" alt="Antes del servicio 4" class="img-base"><img src="img/despues4.jpeg" alt="Despues del servicio 4" class="img-top"><div class="compare-line"></div><div class="compare-handle">&lt;&gt;</div><input class="slider" type="range" min="0" max="100" value="50" aria-label="Comparar antes y despues del caso 4"></div></div>
+          <div class="gallery-copy"></div>
+        </article>
+        <article class="gallery-item extra">
+          <div class="gallery-frame"><div class="before-after"><img src="img/antes5.jpeg" alt="Antes del servicio 5" class="img-base"><img src="img/despues5.jpeg" alt="Despues del servicio 5" class="img-top"><div class="compare-line"></div><div class="compare-handle">&lt;&gt;</div><input class="slider" type="range" min="0" max="100" value="50" aria-label="Comparar antes y despues del caso 5"></div></div>
+          <div class="gallery-copy"></div>
+        </article>
+        <article class="gallery-item extra">
+          <div class="gallery-frame"><div class="before-after"><img src="img/antes6.jpeg" alt="Antes del servicio 6" class="img-base"><img src="img/despues6.jpeg" alt="Despues del servicio 6" class="img-top"><div class="compare-line"></div><div class="compare-handle">&lt;&gt;</div><input class="slider" type="range" min="0" max="100" value="50" aria-label="Comparar antes y despues del caso 6"></div></div>
+          <div class="gallery-copy"></div>
+        </article>
+        <article class="gallery-item extra">
+          <div class="gallery-frame"><div class="before-after"><img src="img/antes7.jpeg" alt="Antes del servicio 6" class="img-base"><img src="img/despues7.jpeg" alt="Despues del servicio 6" class="img-top"><div class="compare-line"></div><div class="compare-handle">&lt;&gt;</div><input class="slider" type="range" min="0" max="100" value="50" aria-label="Comparar antes y despues del caso 6"></div></div>
+          <div class="gallery-copy"></div>
+        </article>
+        <article class="gallery-item extra">
+          <div class="gallery-frame"><div class="before-after"><img src="img/antes8.jpeg" alt="Antes del servicio 6" class="img-base"><img src="img/despues8.jpeg" alt="Despues del servicio 6" class="img-top"><div class="compare-line"></div><div class="compare-handle">&lt;&gt;</div><input class="slider" type="range" min="0" max="100" value="50" aria-label="Comparar antes y despues del caso 6"></div></div>
+          <div class="gallery-copy"></div>
+        </article>
+        <article class="gallery-item extra">
+          <div class="gallery-frame"><div class="before-after"><img src="img/antes9.jpeg" alt="Antes del servicio 6" class="img-base"><img src="img/despues9.jpeg" alt="Despues del servicio 6" class="img-top"><div class="compare-line"></div><div class="compare-handle">&lt;&gt;</div><input class="slider" type="range" min="0" max="100" value="50" aria-label="Comparar antes y despues del caso 6"></div></div>
+          <div class="gallery-copy"></div>
+        </article>
+      </div>
+      <div class="gallery-actions reveal"><button class="gallery-toggle" type="button" id="galleryToggle" aria-expanded="false">Ver mas resultados</button></div>
+    </div>
+  </section>
+  <section id="faq" class="section">
+    <div class="shell faq-grid">
+      <div class="faq-panel reveal">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Respuestas claras para resolver dudas</h2>
+        <p>Ordene las dudas mas comunes que te puedan surgir.</p>
+      </div>
+      <div class="faq-list reveal">
+        <article class="faq-item"><button class="faq-question" type="button"><span>&iquest;Las extensiones dañan la pestaña natural?</span><span>+</span></button><div class="faq-answer">No, siempre que se apliquen correctamente y con productos de calidad. Las extensiones se colocan respetando el crecimiento natural de tu pestaña.</div></article>
+        <article class="faq-item"><button class="faq-question" type="button"><span>&iquest;Como elijo el servicio ideal para mi?</span><span>+</span></button><div class="faq-answer">Depende del efecto que busques. Si queres algo mas natural, las clasicas son una buena opcion. Si prefieres mas intensidad, te puedo orientar entre efecto rimel o volumen tecnologico.</div></article>
+        <article class="faq-item"><button class="faq-question" type="button"><span>&iquest;Cuanto tarda el servicio?</span><span>+</span></button><div class="faq-answer">El tiempo puede variar segun el set y la cantidad de pestañas, pero normalmente dura entre 3:00 y 3:30 hs.</div></article>
+        <article class="faq-item"><button class="faq-question" type="button"><span>&iquest;Cuanto duran las extensiones o el lifting?</span><span>+</span></button><div class="faq-answer">Las extensiones suelen durar entre 3 y 5 semanas segun el cuidado y tu ciclo natural. El lifting puede durar entre 4 y 6 semanas.</div></article>
+        <article class="faq-item"><button class="faq-question" type="button"><span>&iquest;Cada cuanto se recomienda el mantenimiento?</span><span>+</span></button><div class="faq-answer">Lo ideal es realizarlo cada 15 a 20 dias para conservar el volumen y la forma del set.</div></article>
+        <article class="faq-item"><button class="faq-question" type="button"><span>&iquest;Como cuido las extensiones despues?</span><span>+</span></button><div class="faq-answer">Evita productos con aceite, no frotes los ojos y peinalas suavemente todos los dias. Tambien conviene no mojarlas durante las primeras 24 horas.</div></article>
+        <article class="faq-item"><button class="faq-question" type="button"><span>&iquest;Como me preparo antes del turno?</span><span>+</span></button><div class="faq-answer">Lo mejor es asistir sin maquillaje en los ojos ni lentes de contacto. Tambien se recomienda evitar cafeina o alcohol unas horas antes.</div></article>
+      </div>
+    </div>
+  </section>
+  <section id="turnos" class="section">
+    <div class="shell">
+      <div class="cta-box reveal">
+        <div class="cta-grid">
+          <div>
+            <span class="eyebrow">Reservas</span>
+            <h2>Reserva tu turno de forma directa</h2>
+            
+            <div class="hero-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20un%20turno">Agendar por WhatsApp</a><a class="btn-secondary" href="#faq">Leer dudas frecuentes</a></div>
+          </div>
+          <div class="cta-points">
+            <div><strong>Ubicacion</strong><p>Jose C. Paz, Buenos Aires</p></div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-shell">
+    <div class="footer-grid">
+      <div><span class="script">Kiara Lashes</span></div>
+      <div class="footer-links"><a href="#catalogo">Catalogo</a><a href="#galeria">Galeria</a><a href="#turnos">Reservar</a></div>
+    </div>
+    <p class="footer-copy">&copy; 2026 Kiara Lashes</p>
+  </div>
 </footer>
-
+<a href="https://wa.me/5491125803082?text=Hola%20quiero%20consultar%20por%20un%20turno" class="whatsapp-float" target="_blank" rel="noreferrer" aria-label="Abrir WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+    <path d="M16 .6C7.6.6.8 7.3.8 15.6c0 2.7.7 5.2 2 7.4L.6 31.4l8.6-2.2c2.1 1.1 4.5 1.7 6.8 1.7 8.4 0 15.2-6.7 15.2-15S24.4.6 16 .6zm0 27.6c-2.2 0-4.3-.6-6.2-1.6l-.4-.2-5.1 1.3 1.4-5-.3-.4c-1.2-1.9-1.8-4-1.8-6.2C3.6 8.9 9.1 3.4 16 3.4S28.4 8.9 28.4 15.8 22.9 28.2 16 28.2zm6.8-9.4c-.4-.2-2.4-1.2-2.8-1.3-.4-.2-.6-.2-.9.2s-1 1.3-1.2 1.6c-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6.2-.2.2-.4.3-.6.1-.2 0-.5-.1-.7s-.9-2.3-1.2-3.1c-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5s-1.4 1.4-1.4 3.4 1.4 3.9 1.6 4.2c.2.3 2.7 4.2 6.6 5.9.9.4 1.6.6 2.2.8.9.3 1.7.3 2.4.2.7-.1 2.4-1 2.7-2 .3-1 .3-1.8.2-2-.1-.2-.3-.3-.7-.5z"></path>
+  </svg>
+</a>
 <script>
-document.querySelectorAll(".slider").forEach(slider => {
-  slider.addEventListener("input", function() {
-    const imgTop = this.parentElement.querySelector(".img-top");
-
-    imgTop.style.clipPath = `inset(0 ${100 - this.value}% 0 0)`;
+const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+const navLinks = Array.from(document.querySelectorAll(".nav a"));
+const filterButtons = Array.from(document.querySelectorAll(".filter-chip"));
+const serviceCards = Array.from(document.querySelectorAll(".service-card"));
+const galleryToggle = document.getElementById("galleryToggle");
+const extraGalleryItems = Array.from(document.querySelectorAll(".gallery-item.extra"));
+const faqItems = Array.from(document.querySelectorAll(".faq-item"));
+const heroVisual = document.getElementById("heroVisual");
+menuToggle.addEventListener("click", () => {
+  const isOpen = nav.classList.toggle("active");
+  menuToggle.classList.toggle("active", isOpen);
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("active");
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
   });
 });
-
-function toggleGaleria() {
-  const extras = Array.from(document.querySelectorAll(".galeria-extra"));
-  const btn = document.querySelector("#galeria .btn");
-  
-  const algunaVisible = extras.some(extra => extra.classList.contains("show"));
-
-  if(!algunaVisible) {
-    extras.forEach((extra, index) => {
-      extra.classList.remove("hidden"); // 👈 IMPORTANTE
-      setTimeout(() => {
-        extra.classList.add("show");
-      }, index * 150);
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    filterButtons.forEach((chip) => chip.classList.toggle("active", chip === button));
+    serviceCards.forEach((card) => {
+      const matches = filter === "all" || card.dataset.category === filter;
+      card.classList.toggle("is-hidden", !matches);
     });
-    btn.textContent = "Ver menos";
-  } else {
-    extras.reverse().forEach((extra, index) => {
-      setTimeout(() => {
-        extra.classList.remove("show");
-      }, index * 100);
-    });
-
-    // después de la animación los ocultamos de nuevo
-    setTimeout(() => {
-      extras.forEach(extra => extra.classList.add("hidden"));
-    }, extras.length * 100);
-
-    btn.textContent = "Ver más";
-  }
-}
-
-const faqTitle = document.querySelector(".faq-title");
-const faqContainer = document.querySelector(".faq-container");
-const faqItems = document.querySelectorAll(".faq-item");
-
-// Toggle bloque completo FAQ con efecto cascada
-faqTitle.addEventListener("click", () => {
-  const isOpen = faqContainer.style.display === "block";
-
-  if (isOpen) {
-    // cerrar todas las preguntas suavemente
-    faqItems.forEach((item, index) => {
-      setTimeout(() => {
-        item.style.opacity = 0;
-        item.style.transform = "translateY(-20px)";
-      }, index * 100);
-    });
-    setTimeout(() => {
-      faqContainer.style.display = "none";
-    }, faqItems.length * 100);
-  } else {
-    faqContainer.style.display = "block";
-    faqItems.forEach((item, index) => {
-      item.style.opacity = 0;
-      item.style.transform = "translateY(-20px)";
-      setTimeout(() => {
-        item.style.opacity = 1;
-        item.style.transform = "translateY(0)";
-        item.style.transition = "all 0.4s ease";
-      }, index * 150); // cascada de preguntas
-    });
-  }
+  });
 });
-
-// Toggle cada pregunta individual con acordeón suave
-faqItems.forEach(item => {
-  const btn = item.querySelector(".faq-question");
-  const answer = item.querySelector(".faq-answer");
-  const arrow = item.querySelector(".arrow");
-
-  btn.addEventListener("click", () => {
-    // cerrar cualquier otra respuesta abierta
-    faqItems.forEach(otherItem => {
-      if(otherItem !== item){
-        const otherAnswer = otherItem.querySelector(".faq-answer");
-        const otherArrow = otherItem.querySelector(".arrow");
-        otherAnswer.style.maxHeight = null;
-        otherAnswer.style.paddingTop = null;
-        otherAnswer.style.paddingBottom = null;
-        otherArrow.style.transform = "rotate(0deg)";
-      }
-    });
-
-    // abrir/cerrar la respuesta clickeada
-    if(answer.style.maxHeight){
-      answer.style.maxHeight = null;
-      answer.style.paddingTop = null;
-      answer.style.paddingBottom = null;
-      arrow.style.transform = "rotate(0deg)";
+document.querySelectorAll(".before-after").forEach((wrapper) => {
+  const slider = wrapper.querySelector(".slider");
+  const topImage = wrapper.querySelector(".img-top");
+  const line = wrapper.querySelector(".compare-line");
+  const handle = wrapper.querySelector(".compare-handle");
+  const updateCompare = (value) => {
+    topImage.style.clipPath = `inset(0 ${100 - value}% 0 0)`;
+    line.style.left = `${value}%`;
+    handle.style.left = `${value}%`;
+  };
+  slider.addEventListener("input", (event) => updateCompare(event.target.value));
+  updateCompare(slider.value);
+});
+galleryToggle.addEventListener("click", () => {
+  const isOpen = galleryToggle.getAttribute("aria-expanded") === "true";
+  galleryToggle.setAttribute("aria-expanded", String(!isOpen));
+  galleryToggle.textContent = isOpen ? "Ver mas resultados" : "Ver menos resultados";
+  extraGalleryItems.forEach((item, index) => {
+    if (!isOpen) {
+      setTimeout(() => item.classList.add("show"), index * 90);
     } else {
-      answer.style.maxHeight = answer.scrollHeight + "px";
-      answer.style.paddingTop = "10px";
-      answer.style.paddingBottom = "10px";
-      arrow.style.transform = "rotate(90deg)";
+      setTimeout(() => item.classList.remove("show"), index * 70);
     }
   });
 });
-
-const toggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".nav");
-
-toggle.addEventListener("click", () => {
-  nav.classList.toggle("active");
+faqItems.forEach((item) => {
+  const button = item.querySelector(".faq-question");
+  const answer = item.querySelector(".faq-answer");
+  button.addEventListener("click", () => {
+    const isActive = item.classList.contains("active");
+    faqItems.forEach((entry) => {
+      entry.classList.remove("active");
+      entry.querySelector(".faq-answer").style.maxHeight = null;
+    });
+    if (!isActive) {
+      item.classList.add("active");
+      answer.style.maxHeight = `${answer.scrollHeight}px`;
+    }
+  });
 });
-
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.18 });
+document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const id = `#${entry.target.id}`;
+    navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === id));
+  });
+}, { threshold: 0.45 });
+document.querySelectorAll("main section[id]").forEach((section) => sectionObserver.observe(section));
+document.querySelectorAll(".tilt-card").forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    if (window.innerWidth < 980) return;
+    const rect = card.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const rotateY = ((x / rect.width) - 0.5) * 8;
+    const rotateX = (0.5 - (y / rect.height)) * 8;
+    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+  });
+  card.addEventListener("pointerleave", () => {
+    card.style.transform = "";
+  });
+});
+heroVisual.addEventListener("pointermove", (event) => {
+  const rect = heroVisual.getBoundingClientRect();
+  const x = ((event.clientX - rect.left) / rect.width) * 100;
+  const y = ((event.clientY - rect.top) / rect.height) * 100;
+  heroVisual.style.setProperty("--spot-x", `${x}%`);
+  heroVisual.style.setProperty("--spot-y", `${y}%`);
+});
 </script>
-
-<a href="https://wa.me/5491125803082?text=Hola%20quiero%20consultar%20💕" 
-   class="whatsapp-float" 
-   target="_blank">
-
-<svg viewBox="0 0 32 32" width="26" height="26" fill="white">
-  <path d="M16 .6C7.6.6.8 7.3.8 15.6c0 2.7.7 5.2 2 7.4L.6 31.4l8.6-2.2c2.1 1.1 4.5 1.7 6.8 1.7 8.4 0 15.2-6.7 15.2-15S24.4.6 16 .6zm0 27.6c-2.2 0-4.3-.6-6.2-1.6l-.4-.2-5.1 1.3 1.4-5-.3-.4c-1.2-1.9-1.8-4-1.8-6.2C3.6 8.9 9.1 3.4 16 3.4S28.4 8.9 28.4 15.8 22.9 28.2 16 28.2zm6.8-9.4c-.4-.2-2.4-1.2-2.8-1.3-.4-.2-.6-.2-.9.2s-1 1.3-1.2 1.6c-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6.2-.2.2-.4.3-.6.1-.2 0-.5-.1-.7s-.9-2.3-1.2-3.1c-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5s-1.4 1.4-1.4 3.4 1.4 3.9 1.6 4.2c.2.3 2.7 4.2 6.6 5.9.9.4 1.6.6 2.2.8.9.3 1.7.3 2.4.2.7-.1 2.4-1 2.7-2 .3-1 .3-1.8.2-2-.1-.2-.3-.3-.7-.5z"/>
-</svg>
-
-</a>
-
 </body>
 </html>
