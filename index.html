@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kiara Lashes | Catalogo de pestanas</title>
+<title>Kiara Lashes | Catalogo de pestañas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Parisienne&display=swap" rel="stylesheet">
@@ -120,6 +120,7 @@ button, input { font: inherit; }
   font-size: 0.95rem; font-weight: 600; transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 .nav a:hover, .nav a.active { background: rgba(255, 95, 163, 0.11); color: var(--rose-700); transform: translateY(-1px); }
+.mobile-section-nav { display: none; }
 .nav-cta {
   display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 999px;
   background: linear-gradient(135deg, var(--rose-500), var(--rose-700)); color: var(--white);
@@ -200,6 +201,23 @@ button, input { font: inherit; }
 .info-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
 .info-card { padding: 22px; border-radius: 24px; }
 .info-card strong { display: block; margin-bottom: 8px; font-size: 1rem; }
+.section-menu {
+  display: grid; gap: 18px; margin-top: 24px; padding: 24px; border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.72); background: rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(18px); box-shadow: var(--shadow-soft);
+}
+.section-menu-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
+.section-menu-head h3 { margin: 0; font-size: clamp(1.35rem, 2.4vw, 2rem); letter-spacing: -0.03em; }
+.section-menu-head p { max-width: 48ch; font-size: 0.96rem; }
+.section-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.section-link {
+  display: grid; gap: 8px; min-height: 106px; padding: 16px; border-radius: 22px; text-decoration: none;
+  background: rgba(255, 255, 255, 0.76); border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: 0 12px 26px rgba(97, 34, 74, 0.08); transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.section-link:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(97, 34, 74, 0.12); }
+.section-link strong { font-size: 0.98rem; }
+.section-link span { color: var(--ink-700); font-size: 0.86rem; line-height: 1.35; }
 .catalog-shell { display: grid; gap: 24px; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .filters { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -242,16 +260,16 @@ button, input { font: inherit; }
   padding: 8px 12px; border-radius: 999px; background: rgba(255, 95, 163, 0.08); color: var(--ink-700);
   font-size: 0.87rem; font-weight: 600;
 }
+.service-detail {
+  display: grid; gap: 8px; padding: 14px; border-radius: 18px; background: rgba(255, 255, 255, 0.68);
+  color: var(--ink-700); font-size: 0.92rem; line-height: 1.45;
+}
+.service-detail span { display: flex; gap: 8px; }
+.service-detail span::before { content: ""; width: 7px; height: 7px; margin-top: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--rose-500); }
 .service-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .mini-link { color: var(--rose-700); font-weight: 700; text-decoration: none; }
 .panel { padding: 28px; border-radius: var(--radius-xl); }
-.process-grid, .gallery-grid, .faq-grid, .footer-grid { display: grid; gap: 20px; }
-.process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.process-step { padding: 26px; border-radius: 26px; background: rgba(255, 255, 255, 0.72); }
-.process-step strong {
-  display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 16px; border-radius: 14px;
-  background: linear-gradient(135deg, var(--rose-500), var(--rose-700)); color: var(--white);
-}
+.gallery-grid, .faq-grid, .footer-grid, .care-grid { display: grid; gap: 20px; }
 .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .gallery-item { display: grid; gap: 14px; }
 .gallery-item.extra {
@@ -301,6 +319,40 @@ button, input { font: inherit; }
 }
 .faq-item.active .faq-answer { padding: 0 22px 20px; }
 .faq-item.active .faq-question span:last-child { transform: rotate(45deg); background: rgba(255, 95, 163, 0.16); }
+.care-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.care-card {
+  padding: 26px; border-radius: 26px; background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.82); box-shadow: var(--shadow-card);
+}
+.care-card h3 { margin: 0 0 12px; font-size: 1.25rem; letter-spacing: -0.02em; }
+.care-card ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; color: var(--ink-700); line-height: 1.55; }
+.care-card li { position: relative; padding-left: 18px; }
+.care-card li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 7px; height: 7px; border-radius: 50%; background: var(--rose-500); }
+.malpractice-focus {
+  display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 22px; align-items: stretch; margin-top: 22px;
+  padding: 20px; border-radius: var(--radius-xl); border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.72); box-shadow: var(--shadow-soft); overflow: hidden;
+}
+.malpractice-media {
+  min-height: 360px; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, rgba(255, 181, 210, 0.55), rgba(255, 244, 248, 0.94));
+}
+.malpractice-media img { width: 100%; height: 100%; object-fit: cover; }
+.malpractice-placeholder {
+  display: none; width: 100%; height: 100%; min-height: 360px; place-items: center; padding: 24px; text-align: center;
+  color: var(--rose-700); font-weight: 800; line-height: 1.4;
+}
+.malpractice-content { display: grid; align-content: center; gap: 16px; padding: 12px; }
+.malpractice-content h3 { margin: 0; font-size: clamp(1.7rem, 3vw, 3rem); line-height: 1; letter-spacing: -0.04em; }
+.malpractice-alerts { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.malpractice-alerts li {
+  padding: 15px 16px; border-radius: 18px; background: rgba(255, 95, 163, 0.08);
+  color: var(--ink-700); line-height: 1.5;
+}
+.malpractice-alerts strong { color: var(--rose-700); }
+.malpractice-note {
+  padding: 16px; border-radius: 18px; background: rgba(255, 255, 255, 0.72);
+  color: var(--ink-700); line-height: 1.6;
+}
 .cta-box { padding: clamp(28px, 5vw, 50px); border-radius: var(--radius-xl); }
 .cta-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: center; }
 .cta-points { display: grid; gap: 12px; }
@@ -338,11 +390,20 @@ button, input { font: inherit; }
 }
 @media (max-width: 980px) {
   .hero-grid, .faq-grid, .cta-grid, .footer-grid { grid-template-columns: 1fr; }
-  .info-band, .process-grid { grid-template-columns: 1fr; }
+  .info-band, .care-grid, .malpractice-focus { grid-template-columns: 1fr; }
+  .malpractice-media { min-height: 300px; }
+  .section-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .visual-stack { min-height: auto; }
   .main-portrait img { min-height: 420px; }
   .footer-links { justify-content: flex-start; }
+}
+@media (max-width: 1120px) and (min-width: 821px) {
+  .nav-shell { gap: 12px; padding: 12px 14px; }
+  .brand-subtitle { display: none; }
+  .nav { gap: 4px; }
+  .nav a { padding: 10px 11px; font-size: 0.88rem; }
+  .nav-cta { padding: 11px 14px; }
 }
 @media (max-width: 820px) {
   .site-header { padding-top: 12px; }
@@ -358,15 +419,30 @@ button, input { font: inherit; }
   .nav-cta { display: none; }
 }
 @media (max-width: 640px) {
+  body { padding-bottom: 78px; }
   .section { padding: 78px 0; }
   .hero { padding-top: 18px; }
-  .hero-copy, .hero-visual, .panel, .faq-panel, .cta-box, .footer-shell { border-radius: 24px; }
+  .hero-copy, .hero-visual, .panel, .faq-panel, .cta-box, .footer-shell, .section-menu { border-radius: 24px; }
+  .section-menu { padding: 18px; }
+  .section-menu-head { display: grid; gap: 8px; }
+  .section-links { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+  .section-link { min-width: 150px; min-height: 112px; scroll-snap-align: start; }
   .hero-stats { grid-template-columns: 1fr; }
   .hero-actions, .toolbar { align-items: stretch; }
   .hero-actions > *, .toolbar > *, .gallery-toggle, .btn, .btn-secondary { width: 100%; }
   .before-after { height: 320px; }
   .floating-card, .floating-badge { position: static; width: 100%; animation: none; }
   .visual-stack { gap: 14px; }
+  .mobile-section-nav {
+    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 999; display: flex; gap: 8px; overflow-x: auto;
+    padding: 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(18px); box-shadow: 0 14px 36px rgba(93, 37, 73, 0.18);
+  }
+  .mobile-section-nav a {
+    flex: 0 0 auto; padding: 10px 12px; border-radius: 999px; color: var(--rose-700);
+    background: rgba(255, 95, 163, 0.09); font-size: 0.86rem; font-weight: 800; text-decoration: none;
+  }
+  .whatsapp-float { width: 54px; height: 54px; right: 16px; bottom: 88px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -386,8 +462,8 @@ button, input { font: inherit; }
     <nav class="nav" aria-label="Principal">
       <a href="#inicio" class="active">Inicio</a>
       <a href="#catalogo">Catalogo</a>
-      <a href="#experiencia">Experiencia</a>
       <a href="#galeria">Galeria</a>
+      <a href="#cuidados">Cuidados</a>
       <a href="#faq">Dudas</a>
       <a href="#turnos">Turnos</a>
     </nav>
@@ -406,9 +482,7 @@ button, input { font: inherit; }
           Realza tu mirada con un acabado
           <span class="script">suave, brillante y a tu medida</span>
         </h2>
-        <p>
-          Extensiones y lifting con una experiencia mas cuidada desde el primer contacto.
-        </p>
+        
         <div class="hero-tags">
           <span class="hero-tag">Diseño personalizado</span>
           <span class="hero-tag">Acabado natural o intenso</span>
@@ -440,7 +514,21 @@ button, input { font: inherit; }
       </div>
     </div>
     <div class="shell info-band reveal">
-      <article class="info-card"><strong>Atencion personalizada</strong><p>Cada set se adapta a tu ojo, a tu estilo y a la intensidad que te haga sentir comoda.</p></article>
+      
+    </div>
+    <div class="shell section-menu reveal" aria-label="Menu de secciones">
+      <div class="section-menu-head">
+        <div>
+          <span class="eyebrow">Menu</span>
+          <h3>Elegi que queres ver</h3>
+        </div>
+      </div>
+      <div class="section-links">
+        <a class="section-link" href="#catalogo"><strong>Catalogo</strong><span>Precios, estilos y filtros por efecto.</span></a>
+        <a class="section-link" href="#galeria"><strong>Galeria</strong><span>Antes y despues con comparador.</span></a>
+        <a class="section-link" href="#turnos"><strong>Reservar</strong><span>Contacto directo por WhatsApp.</span></a>
+        <a class="section-link" href="#cuidados"><strong>Cuidados</strong><span>Mantenimiento, post turno y alertas.</span></a>
+      </div>
     </div>
   </section>
   <section id="catalogo" class="section">
@@ -461,11 +549,12 @@ button, input { font: inherit; }
         <article class="service-card reveal tilt-card" data-category="natural">
           <div class="service-media">
             <img src="img/lifting.jpeg" alt="Servicio de lifting de pestanas">
-            <div class="service-badges"><span class="service-badge">Natural glow</span><span class="service-price">$14.000</span></div>
+            <div class="service-badges"><span class="service-badge">Natural</span><span class="service-price">$14.000</span></div>
           </div>
           <div class="service-content">
             <div><h3>Lifting</h3><p>Arqueado natural para abrir la mirada y realzar tus pestañas sin extensiones.</p></div>
             <div class="service-meta"><span>Sin extensiones</span><span>Look prolijo</span></div>
+            <div class="service-detail"><span>Ideal si queres potenciar tus pestañas naturales.</span><span>Duracion estimada: 4 a 6 semanas segun crecimiento y cuidado.</span></div>
             <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Lifting">Reservar</a><a class="mini-link" href="#turnos">Mas info</a></div>
           </div>
         </article>
@@ -477,6 +566,7 @@ button, input { font: inherit; }
           <div class="service-content">
             <div><h3>Clasicas</h3><p>Extensiones pelo por pelo con un efecto limpio, elegante y muy natural.</p></div>
             <div class="service-meta"><span>Pelo x pelo</span><span>Ideal para empezar</span></div>
+            <div class="service-detail"><span>Recomendadas para primeras extensiones o looks diarios.</span><span>Aportan largo y prolijidad sin cargar demasiado la mirada.</span></div>
             <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Clasicas">Reservar</a><a class="mini-link" href="#faq">Como elegir</a></div>
           </div>
         </article>
@@ -488,6 +578,7 @@ button, input { font: inherit; }
           <div class="service-content">
             <div><h3>Rimel Tecnologico</h3><p>Mas definicion y oscuridad, como si llevaras mascara puesta todos los dias.</p></div>
             <div class="service-meta"><span>Mas intensidad</span><span>Resultado uniforme</span></div>
+            <div class="service-detail"><span>Para quienes quieren efecto maquillado sin aplicar mascara.</span><span>Queda mas marcado que clasicas, pero sigue siendo usable todos los dias.</span></div>
             <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Efecto%20Rimel">Reservar</a><a class="mini-link" href="#galeria">Ver resultados</a></div>
           </div>
         </article>
@@ -499,6 +590,7 @@ button, input { font: inherit; }
           <div class="service-content">
             <div><h3>Volumen Tecnologico 2D</h3><p>Volumen liviano que suma presencia sin perder naturalidad en la mirada.</p></div>
             <div class="service-meta"><span>Ligero</span><span>Look equilibrado</span></div>
+            <div class="service-detail"><span>Buen punto medio si queres volumen sin un cambio tan dramatico.</span><span>Se adapta bien a ojos delicados o estilos suaves.</span></div>
             <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%202D">Reservar</a><a class="mini-link" href="#faq">Te asesoro</a></div>
           </div>
         </article>
@@ -510,7 +602,8 @@ button, input { font: inherit; }
           <div class="service-content">
             <div><h3>Volumen Tecnologico 3D</h3><p>Mas densidad y un acabado oscuro para una mirada marcada pero sofisticada.</p></div>
             <div class="service-meta"><span>Volumen medio</span><span>Mas profundidad</span></div>
-            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%203D">Reservar</a><a class="mini-link" href="#experiencia">Ver proceso</a></div>
+            <div class="service-detail"><span>Opcion favorita para notar cambio sin llegar al maximo volumen.</span><span>Conviene si te gusta la mirada definida en fotos y de cerca.</span></div>
+            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%203D">Reservar</a><a class="mini-link" href="#cuidados">Cuidados</a></div>
           </div>
         </article>
         <article class="service-card reveal tilt-card" data-category="volume">
@@ -519,8 +612,9 @@ button, input { font: inherit; }
             <div class="service-badges"><span class="service-badge">Brazilian vibe</span><span class="service-price">$20.000</span></div>
           </div>
           <div class="service-content">
-            <div><h3>Volumen Tecnologico 4D (YY)</h3><p>Volumen extremo con un dibujo llamativo y textura protagonista.</p></div>
+            <div><h3>Volumen Brasilero (4D YY)</h3><p>Volumen extremo con un dibujo llamativo y textura protagonista.</p></div>
             <div class="service-meta"><span>Diseño YY</span></div>
+            <div class="service-detail"><span>Textura mas visible y efecto con personalidad.</span><span>Ideal si queres que el set se note, pero con una forma prolija.</span></div>
             <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%204D%20YY">Reservar</a><a class="mini-link" href="#galeria">Antes y despues</a></div>
           </div>
         </article>
@@ -532,6 +626,7 @@ button, input { font: inherit; }
           <div class="service-content">
             <div><h3>Volumen Tecnologico 4D</h3><p>Mayor densidad y profundidad para una mirada con mas potencia visual.</p></div>
             <div class="service-meta"><span>Mas densidad</span><span>Acabado oscuro</span></div>
+            <div class="service-detail"><span>Para una mirada intensa, con mas presencia desde cualquier angulo.</span><span>Requiere buenos cuidados para conservar el volumen parejo.</span></div>
             <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%204D">Reservar</a><a class="mini-link" href="#turnos">Coordinar turno</a></div>
           </div>
         </article>
@@ -543,6 +638,7 @@ button, input { font: inherit; }
           <div class="service-content">
             <div><h3>Volumen Tecnologico 5D</h3><p>La opcion mas dramatica para quienes aman una mirada super protagonista.</p></div>
             <div class="service-meta"><span>Impacto alto</span><span>Look glam</span></div>
+            <div class="service-detail"><span>Set de mayor impacto para gustos mas intensos.</span><span>No se recomienda si buscas un resultado discreto o muy natural.</span></div>
             <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20reservar%20el%20servicio%20de%20Tecnologicas%205D">Reservar</a><a class="mini-link" href="#faq">Dudas frecuentes</a></div>
           </div>
         </article>
@@ -553,26 +649,11 @@ button, input { font: inherit; }
           </div>
           <div class="service-content">
             <div><h3>Retiro y Service</h3><p>Retiro de extensiones o mantenimiento a los 15/20 dias con descuento sobre el set original.</p></div>
-            <div class="service-meta"><span>Retiro: $3.000</span><span>Service: -$2.000</span></div>
-            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20consultar%20por%20retiro%20o%20service">Consultar</a><a class="mini-link" href="#experiencia">Como funciona</a></div>
+            <div class="service-meta"><span>Retiro: $4.000</span><span>Service: -$2.000</span></div>
+            <div class="service-detail"><span>El service mantiene el set prolijo si todavia hay buena retencion.</span><span>El retiro correcto evita tirones y protege la pestaña natural.</span></div>
+            <div class="service-actions"><a class="btn" href="https://wa.me/5491125803082?text=Hola%20quiero%20consultar%20por%20retiro%20o%20service">Consultar</a><a class="mini-link" href="#cuidados">Como cuidarlo</a></div>
           </div>
         </article>
-      </div>
-    </div>
-  </section>
-  <section id="experiencia" class="section">
-    <div class="shell">
-      <div class="section-heading reveal">
-        <span class="eyebrow">Experiencia</span>
-        <h2>Una navegacion y servicio explicado con claridad</h2>
-        
-      </div>
-      <div class="panel reveal">
-        <div class="process-grid">
-          <article class="process-step"><strong>01</strong><h3>Elegis el estilo</h3><p>Recorre el catalogo, compara intensidades y filtra segun el efecto que buscas.</p></article>
-          <article class="process-step"><strong>02</strong><h3>Te asesoro por WhatsApp</h3><p>Si estas dudando entre varios sets, te ayudo a decidir el mas armonico para vos.</p></article>
-          <article class="process-step"><strong>03</strong><h3>Reserva con confianza</h3><p>Con preguntas frecuentes y antes/despues.</p></article>
-        </div>
       </div>
     </div>
   </section>
@@ -624,6 +705,50 @@ button, input { font: inherit; }
       <div class="gallery-actions reveal"><button class="gallery-toggle" type="button" id="galleryToggle" aria-expanded="false">Ver mas resultados</button></div>
     </div>
   </section>
+  <section id="cuidados" class="section">
+    <div class="shell">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Cuidados</span>
+        <h2>Mantenimiento, cuidados y señales de mala praxis</h2>
+        
+      </div>
+      <div class="care-grid">
+        <article class="care-card reveal">
+          <h3>Mantenimiento</h3>
+          <ul>
+            <li>El service se recomienda entre los 15 y 20 dias, segun retencion y crecimiento natural.</li>
+            <li>Si hay demasiada perdida, puede convenir un set nuevo para que el resultado quede parejo.</li>
+            <li>No se deben arrancar extensiones en casa: el retiro correcto protege la pestaña natural.</li>
+          </ul>
+        </article>
+        <article class="care-card reveal">
+          <h3>Cuidados diarios</h3>
+          <ul>
+            <li>Evita mojar o exponer al vapor las primeras 24 horas despues del turno.</li>
+            <li>No uses aceites, desmaquillantes oleosos ni mascara sobre las extensiones.</li>
+            <li>Peinalas suave y evita frotar los ojos para mantener la forma del set.</li>
+          </ul>
+        </article>
+      </div>
+      <article class="malpractice-focus reveal">
+        <div class="malpractice-media">
+          <img src="img/mala-praxis.jpeg" alt="Ejemplo visual de mala praxis en extensiones de pestanas" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+          <div class="malpractice-placeholder">Agrega tu foto como<br>img/mala-praxis.jpeg</div>
+        </div>
+        <div class="malpractice-content">
+          <span class="eyebrow">Prevencion</span>
+          <h3>Mala praxis: como reconocerla a tiempo</h3>
+          <p>Una aplicacion correcta no deberia doler, tirar ni dejar las pestañas naturales pegadas entre si. Si algo molesta, lo mejor es consultar antes de intentar retirarlo en casa.</p>
+          <ul class="malpractice-alerts">
+            <li><strong>Pegotes o pestañas unidas:</strong> impiden el crecimiento natural y pueden provocar quiebre.</li>
+            <li><strong>Dolor, ardor o peso:</strong> no es parte normal del servicio y debe revisarse cuanto antes.</li>
+            <li><strong>Retiro casero:</strong> tirar o cortar extensiones puede debilitar la pestaña natural.</li>
+          </ul>
+          <div class="malpractice-note">Si tenes dudas sobre un trabajo anterior, podes enviar una foto por WhatsApp para evaluar si conviene corregir, retirar o esperar.</div>
+        </div>
+      </article>
+    </div>
+  </section>
   <section id="faq" class="section">
     <div class="shell faq-grid">
       <div class="faq-panel reveal">
@@ -665,11 +790,17 @@ button, input { font: inherit; }
   <div class="footer-shell">
     <div class="footer-grid">
       <div><span class="script">Kiara Lashes</span></div>
-      <div class="footer-links"><a href="#catalogo">Catalogo</a><a href="#galeria">Galeria</a><a href="#turnos">Reservar</a></div>
+      <div class="footer-links"><a href="#catalogo">Catalogo</a><a href="#cuidados">Cuidados</a><a href="#galeria">Galeria</a><a href="#turnos">Reservar</a></div>
     </div>
     <p class="footer-copy">&copy; 2026 Kiara Lashes</p>
   </div>
 </footer>
+<nav class="mobile-section-nav" aria-label="Secciones rapidas">
+  <a href="#catalogo">Catalogo</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#cuidados">Cuidados</a>
+  <a href="#turnos">Reservar</a>
+</nav>
 <a href="https://wa.me/5491125803082?text=Hola%20quiero%20consultar%20por%20un%20turno" class="whatsapp-float" target="_blank" rel="noreferrer" aria-label="Abrir WhatsApp">
   <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
     <path d="M16 .6C7.6.6.8 7.3.8 15.6c0 2.7.7 5.2 2 7.4L.6 31.4l8.6-2.2c2.1 1.1 4.5 1.7 6.8 1.7 8.4 0 15.2-6.7 15.2-15S24.4.6 16 .6zm0 27.6c-2.2 0-4.3-.6-6.2-1.6l-.4-.2-5.1 1.3 1.4-5-.3-.4c-1.2-1.9-1.8-4-1.8-6.2C3.6 8.9 9.1 3.4 16 3.4S28.4 8.9 28.4 15.8 22.9 28.2 16 28.2zm6.8-9.4c-.4-.2-2.4-1.2-2.8-1.3-.4-.2-.6-.2-.9.2s-1 1.3-1.2 1.6c-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6.2-.2.2-.4.3-.6.1-.2 0-.5-.1-.7s-.9-2.3-1.2-3.1c-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5s-1.4 1.4-1.4 3.4 1.4 3.9 1.6 4.2c.2.3 2.7 4.2 6.6 5.9.9.4 1.6.6 2.2.8.9.3 1.7.3 2.4.2.7-.1 2.4-1 2.7-2 .3-1 .3-1.8.2-2-.1-.2-.3-.3-.7-.5z"></path>
